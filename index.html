@@ -1,0 +1,3631 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="TYPEFLOW" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#090b10" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310b981'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%23061018'%3E%26gt;_%3C/text%3E%3C/svg%3E" />
+  <title>TYPEFLOW — Karaoke &amp; Speed Typing Trainer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #090b10;
+      --bg-surface: #11151f;
+      --bg-elevated: #171c29;
+      --bg-hover: #1d2435;
+      --border: #252e42;
+      --border-strong: #33415e;
+      --text-primary: #eef2f7;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --green: #34d399;
+      --green-dim: rgba(52, 211, 153, 0.14);
+      --red: #f87171;
+      --red-dim: rgba(248, 113, 113, 0.18);
+      --cyan: #38bdf8;
+      --cyan-dim: rgba(56, 189, 248, 0.14);
+      --amber: #fbbf24;
+      --amber-dim: rgba(251, 191, 36, 0.14);
+      --font-sans: 'Sarabun', -apple-system, BlinkMacSystemFont, 'Sukhumvit Set', 'Thonburi', 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --typing-size: 30px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      background: var(--bg-main);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+    button { cursor: pointer; border: none; background: none; touch-action: manipulation; }
+    .hidden { display: none !important; }
+
+    /* Warning banner when JS is disabled (e.g. iPad Files Quick Look) */
+    .noscript-banner {
+      background: #451a03;
+      border-bottom: 2px solid #f59e0b;
+      color: #fef3c7;
+      padding: 16px 20px;
+      font-size: 15px;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .noscript-banner strong { color: #fbbf24; }
+
+    .warn-banner {
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: #263044; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #364461; }
+
+    /* Layout Container */
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: max(20px, env(safe-area-inset-top)) 18px max(48px, env(safe-area-inset-bottom));
+    }
+
+    /* Top Nav */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 16px;
+      color: #061018;
+    }
+    .brand-title {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: -2px;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--green);
+      color: #06130e;
+      border-color: var(--green);
+    }
+    .btn-primary:hover { background: #4ade80; border-color: #4ade80; }
+    .btn-cyan {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .btn-cyan:hover { background: rgba(56, 189, 248, 0.22); }
+    .btn-danger {
+      background: var(--red-dim);
+      color: var(--red);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+    .btn-danger:hover { background: rgba(248, 113, 113, 0.28); }
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 10px;
+    }
+    .btn-ghost:hover { background: var(--bg-elevated); color: var(--text-primary); }
+    .btn-sm { min-height: 32px; padding: 5px 10px; font-size: 13px; border-radius: 7px; }
+    .btn-icon { width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 8px; }
+
+    /* Lobby (Anki Style) */
+    .lobby-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 210px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--cyan); }
+    .search-box .icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+    .deck-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .deck-header {
+      display: grid;
+      grid-template-columns: 1fr 78px 110px 94px;
+      gap: 10px;
+      padding: 11px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .deck-row {
+      display: grid;
+      grid-template-columns: 1fr 78px 110px 94px;
+      gap: 10px;
+      align-items: center;
+      padding: 15px 16px;
+      border-bottom: 1px solid rgba(37, 46, 66, 0.6);
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .deck-row:last-child { border-bottom: none; }
+    .deck-row:hover { background: var(--bg-hover); }
+    .deck-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .deck-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lang-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+    .deck-count {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+    .deck-pb {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--green);
+      text-align: right;
+    }
+    .deck-pb.empty { color: var(--text-muted); }
+    .deck-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 46px 20px;
+      color: var(--text-secondary);
+    }
+    .empty-state p { margin-bottom: 14px; font-size: 15px; }
+
+    .lobby-footer {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .storage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+    .storage-pill.ok { border-color: rgba(52, 211, 153, 0.35); color: var(--green); }
+    .storage-pill.warn { border-color: rgba(251, 191, 36, 0.45); color: var(--amber); }
+
+    /* Arena View */
+    .arena-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .arena-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .arena-title {
+      font-weight: 700;
+      font-size: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 340px;
+    }
+    .mode-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .arena-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Race Track (TypeRacer Style) */
+    .race-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      text-align: center;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+    .stat-val.green { color: var(--green); }
+    .stat-val.red { color: var(--red); }
+    .stat-val.cyan { color: var(--cyan); }
+
+    .track-lanes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .lane {
+      display: grid;
+      grid-template-columns: 74px 1fr 74px;
+      align-items: center;
+      gap: 10px;
+    }
+    .lane-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .lane-bar {
+      position: relative;
+      height: 12px;
+      background: #0d111a;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: visible;
+    }
+    .lane-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #059669, #34d399);
+      width: 0%;
+      transition: width 0.14s ease-out;
+    }
+    .lane-fill.ghost {
+      background: linear-gradient(90deg, #475569, #94a3b8);
+    }
+    .lane-car {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      transform: translate(-50%, -55%) scaleX(-1);
+      font-size: 18px;
+      line-height: 1;
+      transition: left 0.14s ease-out;
+      pointer-events: none;
+      filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.4));
+    }
+    .lane-car.ghost-car {
+      transform: translate(-50%, -55%);
+      opacity: 0.78;
+      filter: none;
+    }
+    .lane-delta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* Main Typing Box (Black IDE Stage) */
+    .stage-box {
+      background: #05070b;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 24px 24px 22px;
+      margin-bottom: 14px;
+      min-height: 225px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      position: relative;
+    }
+    .stage-prev, .stage-next {
+      font-size: 15px;
+      color: #475569;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-height: 22px;
+      user-select: none;
+    }
+    .stage-phase-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .phase-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 7px;
+      letter-spacing: 0.3px;
+    }
+    .phase-badge.orig {
+      background: var(--green-dim);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .phase-badge.sub {
+      background: var(--amber-dim);
+      color: var(--amber);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+    .reading-hint {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--cyan);
+      opacity: 0.9;
+    }
+
+    /* Per-Character Layered Typing Renderer */
+    .typing-line {
+      font-family: var(--font-sans);
+      font-size: var(--typing-size);
+      font-weight: 500;
+      line-height: 1.85;
+      letter-spacing: 0.015em;
+      word-break: break-word;
+      user-select: none;
+      padding: 4px 2px;
+    }
+    .typing-line.code-font {
+      font-family: var(--font-mono), var(--font-sans);
+    }
+
+    .cl {
+      position: relative;
+      display: inline-block;
+      white-space: pre;
+      border-radius: 4px;
+      vertical-align: baseline;
+    }
+    .cl-base { color: #f8fafc; }
+    .cl.done .cl-base { color: var(--green); }
+    .cl.wrong { background: var(--red-dim); }
+    .cl.wrong .cl-base { color: var(--red); }
+    .cl.wrong.is-space {
+      background: rgba(248, 113, 113, 0.38);
+      min-width: 0.42em;
+    }
+    .cl-over {
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--green);
+      pointer-events: none;
+      text-shadow: 0 0 0.8px #05070b, 0 0 1.4px #05070b;
+    }
+    .cl-over.clip-tail { clip-path: inset(0 0 18% 0); }
+    .cl.active-caret::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: var(--cyan);
+      animation: caretPulse 1.05s ease-in-out infinite;
+    }
+    .cl.next-caret::before {
+      content: '';
+      position: absolute;
+      left: -1.5px;
+      top: 16%;
+      bottom: 16%;
+      width: 2.5px;
+      border-radius: 2px;
+      background: var(--cyan);
+      animation: caretPulse 1.05s ease-in-out infinite;
+    }
+    @keyframes caretPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    /* Subtitle Strip under Active Line */
+    .stage-sub-box {
+      border-top: 1px dashed #1e293b;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stage-sub-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .stage-sub-text {
+      font-size: 20px;
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+    .stage-sub-box.active-sub { border-top-color: rgba(251, 191, 36, 0.35); }
+    .stage-sub-box.done-orig .orig-dim {
+      font-size: 16px;
+      color: var(--green);
+      opacity: 0.72;
+    }
+
+    /* Visible TypeRacer Input Box */
+    .input-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .type-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #typingInput {
+      flex: 1;
+      background: #05070b;
+      border: 2px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 20px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.12s, box-shadow 0.12s;
+    }
+    #typingInput:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+    #typingInput.state-ok {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16);
+    }
+    #typingInput.state-err {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.2);
+    }
+    .input-helper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 9px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+    .next-key-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px 10px;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* Results Screen */
+    .result-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+    }
+    .pb-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(56, 189, 248, 0.16));
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .pb-banner h2 { font-size: 26px; color: var(--green); margin-bottom: 4px; }
+    .pb-banner p { font-size: 15px; color: var(--text-primary); }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .chart-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .chart-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+    .mistake-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mistake-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--red-dim);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fecaca;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .mistake-chip .cnt {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 12, 0.78);
+      backdrop-filter: blur(5px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .modal.modal-lg { max-width: 820px; }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .modal-head h3 { font-size: 18px; font-weight: 700; }
+
+    /* Mode Selector Cards */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .mode-card {
+      background: var(--bg-main);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mode-card:hover { border-color: var(--border-strong); background: var(--bg-elevated); }
+    .mode-card.selected {
+      border-color: var(--green);
+      background: rgba(52, 211, 153, 0.08);
+    }
+    .mode-card .m-title { font-weight: 700; font-size: 15px; color: var(--text-primary); }
+    .mode-card .m-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.45; }
+    .mode-card .m-pb {
+      margin-top: auto;
+      padding-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--green);
+    }
+    .option-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    /* Form Controls */
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .field input[type="text"],
+    .field input[type="password"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--text-primary);
+      outline: none;
+    }
+    .field textarea { resize: vertical; min-height: 120px; line-height: 1.55; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--cyan); }
+
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 22px 16px;
+      text-align: center;
+      background: rgba(14, 18, 28, 0.65);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      margin-bottom: 14px;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--green);
+      background: rgba(52, 211, 153, 0.06);
+    }
+    .dropzone strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .dropzone span { font-size: 12.5px; color: var(--text-secondary); }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+    /* Progress bar */
+    .progress-wrap { margin: 12px 0; }
+    .progress-bar-bg {
+      height: 8px;
+      background: var(--bg-main);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      width: 0%;
+      transition: width 0.2s;
+    }
+    .progress-text {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Review Editor List */
+    .review-list {
+      max-height: 350px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-main);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .review-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .review-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .review-item input {
+      width: 100%;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .review-item input:focus { border-color: var(--cyan); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      right: 22px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      z-index: 200;
+      animation: fadeSlide 0.2s ease;
+      max-width: 90vw;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 150;
+    }
+
+    @media (max-width: 680px) {
+      .deck-header, .deck-row {
+        grid-template-columns: 1fr 56px 84px 78px;
+        padding: 12px 12px;
+      }
+      .stats-strip, .result-grid { grid-template-columns: repeat(2, 1fr); }
+      .row-2, .row-3 { grid-template-columns: 1fr; }
+      :root { --typing-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner">
+      <strong>⚠️ ตัวพรีวิวนี้ปิดการทำงานของ JavaScript อยู่ (เช่น แอป Files / Quick Look บน iPad หรือ iPhone)</strong><br />
+      จึงเห็นแค่หน้าจอแต่กดปุ่มไม่ได้ — วิธีแก้ที่เสถียรที่สุดคืออัปโหลดไฟล์ <strong>index.html</strong> นี้ขึ้น <strong>GitHub Pages</strong> แล้วเปิดผ่าน <strong>Safari / Chrome</strong> (สามารถกด Add to Home Screen เป็นแอปได้เลยครับ)
+    </div>
+  </noscript>
+
+  <canvas id="confettiCanvas" class="hidden"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand" id="btnHome">
+        <div class="brand-logo">&gt;_</div>
+        <div>
+          <div class="brand-title">TYPEFLOW</div>
+          <div class="brand-sub">Karaoke Speed Typer • Persistent Storage</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-primary" id="btnOpenImport">+ เพิ่มไฟล์ / เนื้อหา</button>
+        <button class="btn" id="btnOpenMistakes">🔥 คำที่ผิดบ่อย <span id="mistakeBadge" style="color:var(--red);font-family:var(--font-mono);"></span></button>
+        <button class="btn" id="btnOpenSettings">⚙️ ตั้งค่า</button>
+      </div>
+    </header>
+
+    <div id="envWarningBanner" class="warn-banner hidden">
+      <span id="envWarningText"></span>
+      <button class="btn btn-sm" id="btnDismissEnvWarn">รับทราบ</button>
+    </div>
+
+    <!-- VIEW 1: ANKI-STYLE LOBBY -->
+    <main id="viewLobby">
+      <div class="lobby-toolbar">
+        <div class="search-box">
+          <span class="icon">🔍</span>
+          <input type="text" id="deckSearch" placeholder="ค้นหาชุดฝึกพิมพ์..." />
+        </div>
+        <div style="font-size:13px;color:var(--text-secondary);">
+          คลิกที่ชุดฝึกพิมพ์เพื่อเลือกโหมดก่อนเริ่ม
+        </div>
+      </div>
+
+      <section class="deck-panel">
+        <div class="deck-header">
+          <div>ชุดฝึกพิมพ์</div>
+          <div style="text-align:center;">ท่อน</div>
+          <div style="text-align:right;">สถิติเร็วสุด</div>
+          <div style="text-align:right;">จัดการ</div>
+        </div>
+        <div id="deckList"></div>
+      </section>
+
+      <div class="lobby-footer">
+        <div id="storageStatus" class="storage-pill">⏳ กำลังตรวจสอบระบบความจำ...</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm" id="btnExportBackup">⬇️ สำรองข้อมูล (JSON)</button>
+          <button class="btn btn-sm" id="btnImportBackup">⬆️ กู้คืนข้อมูล</button>
+          <input type="file" id="backupFileInput" accept=".json" class="hidden" />
+        </div>
+      </div>
+    </main>
+
+    <!-- VIEW 2: TYPING ARENA -->
+    <section id="viewArena" class="hidden">
+      <div class="arena-topbar">
+        <div class="arena-meta">
+          <button class="btn btn-sm" id="btnExitArena">← กลับ</button>
+          <div class="arena-title" id="arenaDeckTitle">ชื่อชุด</div>
+          <span class="mode-pill" id="arenaModeBadge">โหมด 1</span>
+        </div>
+        <div class="arena-controls">
+          <button class="btn btn-sm" id="btnFontS" title="ตัวอักษรเล็ก">S</button>
+          <button class="btn btn-sm" id="btnFontM" title="ตัวอักษรกลาง">M</button>
+          <button class="btn btn-sm" id="btnFontL" title="ตัวอักษรใหญ่">L</button>
+          <button class="btn btn-sm" id="btnToggleSound" title="เปิด/ปิดเสียงพิมพ์">🔊</button>
+          <button class="btn btn-sm" id="btnPause">⏸ พัก</button>
+          <button class="btn btn-sm" id="btnSkip">⏭ ข้าม</button>
+          <button class="btn btn-sm" id="btnRestart" title="กด Esc เพื่อเริ่มใหม่">↻ เริ่มใหม่</button>
+        </div>
+      </div>
+
+      <!-- Race Track & Live Stats -->
+      <div class="race-card">
+        <div class="stats-strip">
+          <div class="stat-box">
+            <div class="stat-label">เวลา</div>
+            <div class="stat-val cyan" id="statTimer">0.00s</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">ความเร็ว</div>
+            <div class="stat-val green" id="statSpeed">0 CPM</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">ความแม่นยำ</div>
+            <div class="stat-val" id="statAcc">100%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">ท่อนที่</div>
+            <div class="stat-val" id="statProgress">1 / 1</div>
+          </div>
+        </div>
+
+        <div class="track-lanes">
+          <div class="lane">
+            <div class="lane-label" style="color:var(--green);">คุณ</div>
+            <div class="lane-bar">
+              <div class="lane-fill" id="youFill"></div>
+              <div class="lane-car" id="youCar">🏎️</div>
+            </div>
+            <div class="lane-delta" id="youPct">0%</div>
+          </div>
+          <div class="lane hidden" id="ghostLane">
+            <div class="lane-label">สถิติเดิม</div>
+            <div class="lane-bar">
+              <div class="lane-fill ghost" id="ghostFill"></div>
+              <div class="lane-car ghost-car" id="ghostCar">👻</div>
+            </div>
+            <div class="lane-delta" id="ghostDelta">PB</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Black IDE Karaoke Stage -->
+      <div class="stage-box" id="stageBox">
+        <div class="stage-prev" id="stagePrev"></div>
+
+        <div class="stage-phase-row">
+          <div id="phaseBadge" class="phase-badge orig">● กำลังพิมพ์ต้นฉบับ</div>
+          <div id="readingHint" class="reading-hint"></div>
+        </div>
+
+        <div class="typing-line" id="activeTypingLine"></div>
+
+        <div class="stage-sub-box" id="stageSubBox">
+          <div class="stage-sub-label" id="stageSubLabel">ซับแปลภาษา</div>
+          <div class="stage-sub-text" id="stageSubText"></div>
+        </div>
+
+        <div class="stage-next" id="stageNext"></div>
+      </div>
+
+      <!-- Visible TypeRacer Input Box -->
+      <div class="input-card">
+        <div class="type-input-wrap">
+          <input
+            type="text"
+            id="typingInput"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="เริ่มพิมพ์ที่นี่เพื่อเริ่มจับเวลา..."
+          />
+          <button class="btn btn-cyan hidden" id="btnRecallHint">👁️ แอบดู (Tab)</button>
+        </div>
+        <div class="input-helper">
+          <div>
+            ตัวถัดไป: <span class="next-key-chip" id="nextKeyChip">-</span>
+            <span id="imeNotice" style="margin-left:8px;color:var(--amber);display:none;">กำลังสะกด IME...</span>
+          </div>
+          <div style="font-size:12px;color:var(--text-muted);">
+            <kbd>Esc</kbd> เริ่มใหม่ • พิมพ์จบแล้วระบบไปต่ออัตโนมัติ
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS -->
+    <section id="viewResult" class="hidden">
+      <div class="result-card">
+        <div id="pbBanner" class="pb-banner hidden">
+          <h2>🔥 ต้องเร็วกว่านี้ ทำได้เว้ย!</h2>
+          <p id="pbBannerSub">ทำลายสถิติใหม่สำเร็จ!</p>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h2 id="resDeckTitle" style="font-size:21px;">สรุปผลการพิมพ์</h2>
+            <div id="resModeText" style="font-size:13px;color:var(--text-secondary);"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btnReplay">↻ เล่นอีกครั้ง</button>
+            <button class="btn btn-danger hidden" id="btnDrillThisRun">🔥 ซ่อมคำที่พลาดรอบนี้</button>
+            <button class="btn" id="btnResultHome">← กลับหน้าแรก</button>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <div class="stat-box">
+            <div class="stat-label">เวลารวม</div>
+            <div class="stat-val cyan" id="resTime">0.00s</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">ความเร็วเฉลี่ย</div>
+            <div class="stat-val green" id="resSpeed">0 CPM</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">ความแม่นยำ</div>
+            <div class="stat-val" id="resAcc">100%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">สถิติเร็วสุด (PB)</div>
+            <div class="stat-val" style="color:var(--amber);" id="resPB">-</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-title">กราฟความเร็วรายท่อน (CPM)</div>
+          <div id="speedChartContainer"></div>
+        </div>
+
+        <div class="chart-box" id="resMistakesBox">
+          <div class="chart-title">คำที่พิมพ์พลาดในรอบนี้</div>
+          <div class="mistake-chips" id="resMistakeChips"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: MODE SELECTOR (Anki Click-to-Play) -->
+  <div id="modalMode" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="modeModalTitle">เลือกโหมดการเล่น</h3>
+          <div id="modeModalMeta" style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;"></div>
+        </div>
+        <button class="btn btn-icon btn-ghost" data-close="modalMode">✕</button>
+      </div>
+
+      <div class="mode-grid">
+        <div class="mode-card selected" data-mode="dual">
+          <div class="m-title">🎤 โหมด 1: คาราโอเกะ 2 ภาษา</div>
+          <div class="m-desc">พิมพ์ต้นฉบับจบ → พิมพ์ซับแปลด้านล่างต่อ → ขึ้นท่อนใหม่ (ฝึกสลับภาษา + ความเร็ว)</div>
+          <div class="m-pb" id="pbDual">PB: ยังไม่มีสถิติ</div>
+        </div>
+        <div class="mode-card" data-mode="flow">
+          <div class="m-title">⚡ โหมด 2: โฟลว์ต่อเนื่อง</div>
+          <div class="m-desc">พิมพ์ต้นฉบับรวดเดียว โดยมีซับแปลแสดงด้านล่างให้อ่านเข้าใจความหมายไปพร้อมกัน</div>
+          <div class="m-pb" id="pbFlow">PB: ยังไม่มีสถิติ</div>
+        </div>
+        <div class="mode-card" data-mode="recall">
+          <div class="m-title">🧠 โหมด 3: จำจากซับ</div>
+          <div class="m-desc">แสดงซับไทยให้ลองพิมพ์ประโยคต้นฉบับจากความจำ (กด Tab แอบดูคำใบ้ได้)</div>
+          <div class="m-pb" id="pbRecall">PB: ยังไม่มีสถิติ</div>
+        </div>
+      </div>
+
+      <div class="option-row">
+        <span>👻 แสดงรถ Ghost เทียบสถิติเก่า</span>
+        <input type="checkbox" id="optGhost" checked style="width:18px;height:18px;accent-color:var(--green);" />
+      </div>
+      <div class="option-row">
+        <span>🔤 แสดงคำอ่าน Pinyin / Romaji (ถ้ามี)</span>
+        <input type="checkbox" id="optReading" checked style="width:18px;height:18px;accent-color:var(--green);" />
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+        <button class="btn" data-close="modalMode">ยกเลิก</button>
+        <button class="btn btn-primary" id="btnStartPlay">▶ เริ่มพิมพ์เลย</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORT / CREATE / EDIT DECK -->
+  <div id="modalImport" class="modal-backdrop hidden">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <h3 id="importModalTitle">นำเข้าไฟล์ / สร้างชุดฝึกพิมพ์</h3>
+        <button class="btn btn-icon btn-ghost" data-close="modalImport">✕</button>
+      </div>
+
+      <!-- Step 1: Upload / Paste & Translate -->
+      <div id="importStep1">
+        <div class="dropzone" id="dropzone">
+          <strong>📄 ลากไฟล์มาวาง หรือคลิกเพื่อเลือกไฟล์</strong>
+          <span>รองรับ .pdf (แยกคอลัมน์อัตโนมัติ), .txt, .lrc, .srt, .md</span>
+          <input type="file" id="fileInput" accept=".pdf,.txt,.lrc,.srt,.md" class="hidden" />
+        </div>
+
+        <div class="field">
+          <label>หรือวางข้อความ / เนื้อเพลง / บทความที่นี่</label>
+          <textarea id="rawTextInput" placeholder="วางเนื้อเพลง บทความ หรือเลือกไฟล์ด้านบน..."></textarea>
+        </div>
+
+        <div class="row-3">
+          <div class="field">
+            <label>วิธีแยกประโยค</label>
+            <select id="splitStrategy">
+              <option value="auto">อัตโนมัติ (แนะนำ)</option>
+              <option value="sentence">บทความ/เปเปอร์ (รวมจนจบประโยค)</option>
+              <option value="line">เนื้อเพลง (แยกตามบรรทัด)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>แปลซับเป็นภาษา</label>
+            <select id="targetLangSelect">
+              <option value="th" selected>ภาษาไทย (Thai)</option>
+              <option value="en">English</option>
+              <option value="ja">日本語 (Japanese)</option>
+              <option value="zh-CN">中文 (Chinese)</option>
+              <option value="none">ไม่ต้องแปล (พิมพ์เอง/มีซับแล้ว)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>สไตล์การแปล</label>
+            <select id="translateStyle">
+              <option value="natural" selected>ธรรมชาติเหมือนคนพูดจริง</option>
+              <option value="lyrics">อารมณ์เพลง สละสลวย</option>
+              <option value="academic">อธิบายบทความเข้าใจง่าย</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>จำกัดจำนวนประโยค/ท่อน (สำหรับไฟล์ยาวๆ)</label>
+            <select id="maxLinesSelect">
+              <option value="15">15 ท่อนแรก (เร็ว)</option>
+              <option value="30" selected>30 ท่อนแรก (กำลังดี)</option>
+              <option value="60">60 ท่อนแรก</option>
+              <option value="120">120 ท่อนแรก</option>
+              <option value="9999">ทั้งหมดในไฟล์</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>เครื่องมือแปลภาษา</label>
+            <div id="translatorStatusInfo" style="padding:9px 12px;background:var(--bg-main);border:1px solid var(--border);border-radius:9px;font-size:13px;color:var(--text-secondary);"></div>
+          </div>
+        </div>
+
+        <div id="importProgressWrap" class="progress-wrap hidden">
+          <div class="progress-bar-bg"><div class="progress-bar-fill" id="importProgressFill"></div></div>
+          <div class="progress-text">
+            <span id="importProgressLabel">กำลังประมวลผล...</span>
+            <span id="importProgressPct">0%</span>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+          <button class="btn" data-close="modalImport">ยกเลิก</button>
+          <button class="btn btn-primary" id="btnProcessAndTranslate">✨ แยกประโยคและแปลภาษา →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Review, Rename & Edit before Save -->
+      <div id="importStep2" class="hidden">
+        <div class="row-2">
+          <div class="field">
+            <label>ตั้งชื่อชุดฝึกพิมพ์</label>
+            <input type="text" id="deckNameInput" placeholder="เช่น Die For You หรือบทความโปรด" />
+          </div>
+          <div class="field">
+            <label>แท็กภาษา (เช่น EN → TH)</label>
+            <input type="text" id="deckLangTagInput" placeholder="EN → TH" />
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+          <div style="font-size:13px;color:var(--text-secondary);">
+            ตรวจสอบและแก้ไขคำแปลได้ทุกท่อน (<strong id="reviewCountLabel">0</strong> ท่อน)
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm" id="btnAddManualLine">+ เพิ่มท่อน</button>
+            <button class="btn btn-sm" id="btnBackToStep1">← กลับไปแก้ต้นฉบับ</button>
+          </div>
+        </div>
+
+        <div class="review-list" id="reviewList"></div>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button class="btn" data-close="modalImport">ยกเลิก</button>
+          <button class="btn btn-primary" id="btnSaveDeck">💾 ยืนยันและบันทึก</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: FREQUENT MISTAKES -->
+  <div id="modalMistakes" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>🔥 คลังคำที่พิมพ์ผิดบ่อย</h3>
+        <button class="btn btn-icon btn-ghost" data-close="modalMistakes">✕</button>
+      </div>
+      <div id="mistakesModalBody"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-danger" id="btnClearMistakes">ล้างประวัติคำผิดทั้งหมด</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" data-close="modalMistakes">ปิด</button>
+          <button class="btn btn-primary" id="btnStartMistakeDrill">⚡ เข้าโหมดซ่อมคำผิด</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTINGS & STORAGE HEALTH -->
+  <div id="modalSettings" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>⚙️ ตั้งค่าระบบ &amp; การแปลภาษา</h3>
+        <button class="btn btn-icon btn-ghost" data-close="modalSettings">✕</button>
+      </div>
+
+      <div class="field">
+        <label>Gemini API Key (ไม่บังคับ — ใส่เพื่อเปิดโหมดแปลธรรมชาติขั้นสุดเหมือนคนพูดจริง)</label>
+        <input type="password" id="geminiKeyInput" placeholder="AIzaSy... (ปล่อยว่างเพื่อใช้ระบบแปลฟรีอัตโนมัติ)" />
+        <div style="font-size:12px;color:var(--text-muted);margin-top:5px;">
+          • <strong>ปล่อยว่าง:</strong> ใช้ระบบแปลฟรีอัตโนมัติ (ทำงานได้ทันทีแบบรวมประโยคเต็มไม่ขาดท่อน)<br />
+          • <strong>ใส่ Gemini API Key:</strong> AI จะอ่านบริบททั้งเรื่องแล้วแปลเป็นภาษาไทยที่ลื่นไหลเป็นธรรมชาติ (Key เก็บไว้เฉพาะในเครื่องคุณเท่านั้น)
+        </div>
+      </div>
+
+      <div class="option-row">
+        <span>🔊 เสียงพิมพ์คีย์บอร์ด (Mechanical Click)</span>
+        <input type="checkbox" id="optSoundSetting" checked style="width:18px;height:18px;accent-color:var(--green);" />
+      </div>
+
+      <div class="option-row">
+        <span>💻 ใช้ฟอนต์โค้ด (Monospace) สำหรับภาษาอังกฤษ</span>
+        <input type="checkbox" id="optMonoEn" checked style="width:18px;height:18px;accent-color:var(--green);" />
+      </div>
+
+      <div class="option-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span>🛡️ ทดสอบระบบความจำ (Read/Write Self-Test)</span>
+          <button class="btn btn-sm btn-cyan" id="btnRunStorageTest">ทดสอบเดี๋ยวนี้</button>
+        </div>
+        <div id="storageTestResult" style="font-size:12.5px;color:var(--text-secondary);"></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-sm" id="btnRestoreSamples">↺ กู้คืนชุดตัวอย่างเริ่มต้น</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" data-close="modalSettings">ปิด</button>
+          <button class="btn btn-primary" id="btnSaveSettings">บันทึกการตั้งค่า</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* =========================================================================
+       1. BULLETPROOF 3-TIER STORAGE ENGINE (IndexedDB + localStorage Mirror + Memory)
+       ========================================================================= */
+    const DB_NAME = 'TypeflowDB_v2';
+    const DB_VERSION = 1;
+    const MIRROR_KEY = 'typeflow_mirror_v2';
+    const STORES = ['decks', 'records', 'mistakes', 'meta'];
+    const KEY_PATHS = { decks: 'id', records: 'key', mistakes: 'word', meta: 'key' };
+
+    const StorageEngine = {
+      mode: 'memory', // 'idb+ls' | 'idb' | 'ls' | 'memory'
+      persisted: false,
+      db: null,
+      lsAvailable: false,
+      mem: { decks: {}, records: {}, mistakes: {}, meta: {} },
+
+      _testLocalStorage() {
+        try {
+          const probe = '__tf_probe_' + Date.now();
+          localStorage.setItem(probe, '1');
+          const ok = localStorage.getItem(probe) === '1';
+          localStorage.removeItem(probe);
+          return ok;
+        } catch (_) {
+          return false;
+        }
+      },
+
+      _readMirror() {
+        if (!this.lsAvailable) return null;
+        try {
+          const raw = localStorage.getItem(MIRROR_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && parsed.decks) return parsed;
+        } catch (_) {}
+        return null;
+      },
+
+      _writeMirror() {
+        if (!this.lsAvailable) return false;
+        try {
+          localStorage.setItem(MIRROR_KEY, JSON.stringify(this.mem));
+          return true;
+        } catch (_) {
+          return false;
+        }
+      },
+
+      _openIDBWithTimeout(timeoutMs = 1800) {
+        return new Promise((resolve) => {
+          if (typeof indexedDB === 'undefined') return resolve(null);
+          let settled = false;
+          const finish = (val) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            resolve(val);
+          };
+          const timer = setTimeout(() => finish(null), timeoutMs);
+          try {
+            const req = indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = (e) => {
+              const database = e.target.result;
+              for (const s of STORES) {
+                if (!database.objectStoreNames.contains(s)) {
+                  database.createObjectStore(s, { keyPath: KEY_PATHS[s] });
+                }
+              }
+            };
+            req.onsuccess = () => finish(req.result);
+            req.onerror = () => finish(null);
+            req.onblocked = () => finish(null);
+          } catch (_) {
+            finish(null);
+          }
+        });
+      },
+
+      _idbGetAll(store) {
+        return new Promise((resolve, reject) => {
+          const tx = this.db.transaction(store, 'readonly');
+          const req = tx.objectStore(store).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      },
+
+      _idbPut(store, val) {
+        return new Promise((resolve, reject) => {
+          const tx = this.db.transaction(store, 'readwrite');
+          tx.objectStore(store).put(val);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      },
+
+      _idbDelete(store, key) {
+        return new Promise((resolve, reject) => {
+          const tx = this.db.transaction(store, 'readwrite');
+          tx.objectStore(store).delete(key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      },
+
+      _idbClear(store) {
+        return new Promise((resolve, reject) => {
+          const tx = this.db.transaction(store, 'readwrite');
+          tx.objectStore(store).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      },
+
+      async init() {
+        this.lsAvailable = this._testLocalStorage();
+        const mirror = this._readMirror();
+        if (mirror) {
+          for (const s of STORES) {
+            this.mem[s] = (mirror[s] && typeof mirror[s] === 'object') ? mirror[s] : {};
+          }
+        }
+
+        // Request persistent storage permission on HTTPS (prevents iOS/Safari 7-day eviction)
+        if (navigator.storage && typeof navigator.storage.persist === 'function') {
+          try {
+            this.persisted = await navigator.storage.persist();
+          } catch (_) {}
+        }
+
+        this.db = await this._openIDBWithTimeout();
+
+        if (this.db) {
+          // Verify actual IDB read/write works (some Safari/WebViews open DB but fail on transaction)
+          try {
+            const probeKey = '__probe__';
+            await this._idbPut('meta', { key: probeKey, v: Date.now() });
+            await this._idbDelete('meta', probeKey);
+
+            // Hydrate memory from IDB; if IDB is empty but localStorage mirror has data, restore IDB!
+            let idbCount = 0;
+            const idbSnapshot = { decks: {}, records: {}, mistakes: {}, meta: {} };
+            for (const s of STORES) {
+              const items = await this._idbGetAll(s);
+              idbCount += items.length;
+              const kp = KEY_PATHS[s];
+              for (const it of items) idbSnapshot[s][it[kp]] = it;
+            }
+
+            if (idbCount > 0) {
+              this.mem = idbSnapshot;
+              this._writeMirror();
+            } else if (mirror && Object.keys(this.mem.decks).length > 0) {
+              // Recover from localStorage mirror into IDB
+              for (const s of STORES) {
+                for (const it of Object.values(this.mem[s])) {
+                  await this._idbPut(s, it);
+                }
+              }
+            }
+            this.mode = this.lsAvailable ? 'idb+ls' : 'idb';
+          } catch (_) {
+            this.db = null;
+            this.mode = this.lsAvailable ? 'ls' : 'memory';
+          }
+        } else {
+          this.mode = this.lsAvailable ? 'ls' : 'memory';
+        }
+        return this.mode;
+      },
+
+      async getAll(store) {
+        return Object.values(this.mem[store] || {});
+      },
+
+      async get(store, key) {
+        return (this.mem[store] && this.mem[store][key]) ? this.mem[store][key] : null;
+      },
+
+      async put(store, value) {
+        const kp = KEY_PATHS[store];
+        const k = value[kp];
+        this.mem[store][k] = value;
+        if (this.db) {
+          try { await this._idbPut(store, value); } catch (_) {}
+        }
+        this._writeMirror();
+      },
+
+      async delete(store, key) {
+        delete this.mem[store][key];
+        if (this.db) {
+          try { await this._idbDelete(store, key); } catch (_) {}
+        }
+        this._writeMirror();
+      },
+
+      async clear(store) {
+        this.mem[store] = {};
+        if (this.db) {
+          try { await this._idbClear(store); } catch (_) {}
+        }
+        this._writeMirror();
+      },
+
+      async selfTest() {
+        const testId = '__selftest_' + Date.now();
+        const payload = { key: testId, check: 'ok-' + Math.random().toString(36).slice(2, 8) };
+        await this.put('meta', payload);
+        let idbOk = false;
+        let lsOk = false;
+        if (this.db) {
+          try {
+            const all = await this._idbGetAll('meta');
+            idbOk = all.some(x => x.key === testId && x.check === payload.check);
+          } catch (_) {}
+        }
+        if (this.lsAvailable) {
+          const m = this._readMirror();
+          lsOk = Boolean(m && m.meta && m.meta[testId] && m.meta[testId].check === payload.check);
+        }
+        await this.delete('meta', testId);
+        return { mode: this.mode, idbOk, lsOk, persisted: this.persisted };
+      }
+    };
+
+    /* =========================================================================
+       2. DEFAULT SAMPLE DECKS (ENGLISH ONLY — with Die For You pre-saved & tested)
+       ========================================================================= */
+    const SAMPLE_DECKS = [
+      {
+        id: 'sample-en-die-for-you',
+        title: 'Die For You — The Weeknd (Chorus)',
+        langTag: 'EN → TH',
+        createdAt: Date.now() - 1000,
+        lines: [
+          { orig: "Even though we're going through it", sub: 'ถึงแม้ว่าเรากำลังเจอกับเรื่องยากลำบาก', reading: '' },
+          { orig: 'And it makes you feel alone', sub: 'และมันทำให้เธอรู้สึกเหมือนอยู่ตัวคนเดียว', reading: '' },
+          { orig: 'Just know that I would die for you', sub: 'ขอแค่รู้ไว้ว่าฉันยอมตายเพื่อเธอได้', reading: '' },
+          { orig: 'Baby, I would die for you, yeah', sub: 'ที่รัก ฉันยอมตายเพื่อเธอได้จริงๆ', reading: '' },
+          { orig: 'The distance and the time between us', sub: 'ระยะทางและกาลเวลาที่คั่นระหว่างเรา', reading: '' },
+          { orig: "It'll never change my mind", sub: 'มันไม่มีวันเปลี่ยนใจฉันได้เลย', reading: '' },
+          { orig: "'Cause baby, I would die for you", sub: 'เพราะว่าที่รัก ฉันยอมตายเพื่อเธอได้', reading: '' }
+        ]
+      },
+      {
+        id: 'sample-en-focus',
+        title: 'Deep Focus & Flow (English Practice)',
+        langTag: 'EN → TH',
+        createdAt: Date.now() - 2000,
+        lines: [
+          { orig: 'Clarity comes from understanding the fundamentals deeply.', sub: 'ความชัดเจนเกิดจากการเข้าใจพื้นฐานอย่างลึกซึ้ง', reading: '' },
+          { orig: 'Small daily improvements compound into remarkable results.', sub: 'การพัฒนาวันละนิดจะสะสมจนกลายเป็นผลลัพธ์ที่ยิ่งใหญ่', reading: '' },
+          { orig: 'Speed follows accuracy when your fingers stop hesitating.', sub: 'ความเร็วจะตามมาเองเมื่อมือของคุณพิมพ์ได้อย่างแม่นยำและไม่ลังเล', reading: '' },
+          { orig: 'Keep pushing forward until the hard things feel effortless.', sub: 'ลุยต่อไปเรื่อยๆ จนกว่าเรื่องยากจะกลายเป็นเรื่องง่ายสำหรับคุณ', reading: '' }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       3. PER-CHARACTER THAI CLUSTER & SMART PUNCTUATION ENGINE
+       ========================================================================= */
+    const THAI_BELOW = new Set(['\u0E38', '\u0E39', '\u0E3A']); // ุ ู ฺ
+    const THAI_ABOVE = new Set(['\u0E31', '\u0E34', '\u0E35', '\u0E36', '\u0E37', '\u0E47', '\u0E4C', '\u0E4D', '\u0E4E']);
+    const THAI_TONE  = new Set(['\u0E48', '\u0E49', '\u0E4A', '\u0E4B']); // ่ ้ ๊ ๋
+    const THAI_AM    = '\u0E33'; // ำ
+    const THAI_COMBINING_RE = /[\u0E31\u0E33-\u0E3A\u0E47-\u0E4E]/;
+    const UNICODE_MARK_RE = /\p{M}/u;
+
+    function isCombiningChar(ch) {
+      return THAI_COMBINING_RE.test(ch) || UNICODE_MARK_RE.test(ch);
+    }
+
+    // Normalize smart punctuation typed by iPadOS/iOS keyboards (’ -> ', “ -> ", — -> -)
+    function normalizeLiveInput(str) {
+      return String(str || '')
+        .replace(/[\u2018\u2019\u2032\u02BC]/g, "'")
+        .replace(/[\u201C\u201D\u2033]/g, '"')
+        .replace(/[\u2013\u2014\u2212]/g, '-')
+        .replace(/\u00A0/g, ' ')
+        .replace(/\u0E40\u0E40/g, '\u0E41'); // เเ -> แ
+    }
+
+    function normalizeForTyping(text) {
+      return normalizeLiveInput(text)
+        .replace(/\u2026/g, '...')
+        .replace(/\uFB01/g, 'fi')
+        .replace(/\uFB02/g, 'fl')
+        .replace(/\uFB00/g, 'ff')
+        .replace(/\uFB03/g, 'ffi')
+        .replace(/\uFB04/g, 'ffl')
+        .replace(/[\u200B-\u200D\uFEFF]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function splitToClusters(str) {
+      const clusters = [];
+      for (const ch of str) {
+        if (isCombiningChar(ch) && clusters.length > 0) {
+          clusters[clusters.length - 1] += ch;
+        } else {
+          clusters.push(ch);
+        }
+      }
+      return clusters;
+    }
+
+    function normalizeCluster(cl) {
+      if (cl.length <= 1) return cl;
+      const chars = [...cl];
+      const base = chars[0];
+      const marks = chars.slice(1).sort();
+      return base + marks.join('');
+    }
+
+    function evaluateCluster(typedCl, targetCl, isLastTyped) {
+      if (typedCl === undefined) {
+        return { state: 'untyped', overlay: '', clipTail: false, nextExpectedChar: [...targetCl][0] || '' };
+      }
+
+      const normTyped = normalizeCluster(typedCl);
+      const normTarget = normalizeCluster(targetCl);
+      if (normTyped === normTarget) {
+        return { state: 'done', overlay: '', clipTail: false, nextExpectedChar: '' };
+      }
+
+      const tChars = [...targetCl];
+      const uChars = [...typedCl];
+      const baseTarget = tChars[0];
+      const baseTyped = uChars[0];
+
+      if (baseTyped !== baseTarget) {
+        return { state: 'wrong', overlay: '', clipTail: false, nextExpectedChar: baseTarget };
+      }
+
+      const targetMarks = tChars.slice(1);
+      const remainingMarks = [...targetMarks];
+      const matchedMarks = [];
+      let hasWrongMark = false;
+
+      for (let k = 1; k < uChars.length; k++) {
+        const m = uChars[k];
+        const idx = remainingMarks.indexOf(m);
+        if (idx !== -1) {
+          matchedMarks.push(m);
+          remainingMarks.splice(idx, 1);
+        } else {
+          hasWrongMark = true;
+        }
+      }
+
+      const targetHasAboveOrAm = targetMarks.some(m => THAI_ABOVE.has(m) || m === THAI_AM);
+      const matchedHasAboveOrAm = matchedMarks.some(m => THAI_ABOVE.has(m) || m === THAI_AM);
+      const targetHasBelow = targetMarks.some(m => THAI_BELOW.has(m));
+      const matchedHasBelow = matchedMarks.some(m => THAI_BELOW.has(m));
+
+      const safeOverlayMarks = [];
+      for (const m of targetMarks) {
+        if (!matchedMarks.includes(m)) continue;
+        if (THAI_TONE.has(m) && targetHasAboveOrAm && !matchedHasAboveOrAm) continue;
+        safeOverlayMarks.push(m);
+      }
+
+      const overlay = baseTarget + safeOverlayMarks.join('');
+      const clipTail = (baseTarget === 'ญ' || baseTarget === 'ฐ') && targetHasBelow && !matchedHasBelow;
+      const nextExpectedChar = remainingMarks[0] || '';
+
+      if (!hasWrongMark && isLastTyped) {
+        return { state: 'progress', overlay, clipTail, nextExpectedChar };
+      }
+      return { state: 'wrong', overlay, clipTail, nextExpectedChar };
+    }
+
+    /* =========================================================================
+       4. SMART PDF EXTRACTOR (with Worker-less Fallback) & SENTENCE SPLITTER
+       ========================================================================= */
+    let pdfJsPromise = null;
+    function loadPdfJs() {
+      if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+      if (pdfJsPromise) return pdfJsPromise;
+
+      const cdns = [
+        {
+          lib: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+          worker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
+        },
+        {
+          lib: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+          worker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'
+        }
+      ];
+
+      pdfJsPromise = (async () => {
+        for (const cdn of cdns) {
+          try {
+            await new Promise((res, rej) => {
+              const s = document.createElement('script');
+              s.src = cdn.lib;
+              s.async = true;
+              s.onload = res;
+              s.onerror = rej;
+              document.head.appendChild(s);
+            });
+            if (window.pdfjsLib) {
+              window.pdfjsLib.GlobalWorkerOptions.workerSrc = cdn.worker;
+              return window.pdfjsLib;
+            }
+          } catch (_) {}
+        }
+        pdfJsPromise = null;
+        throw new Error('ไม่สามารถโหลดตัวอ่าน PDF ได้ (ต้องต่ออินเทอร์เน็ตเพื่ออ่านไฟล์ PDF หรือก๊อปข้อความมาวางในช่องแทนได้ครับ)');
+      })();
+      return pdfJsPromise;
+    }
+
+    async function extractTextFromPDF(file, onProgress) {
+      const pdfjsLib = await loadPdfJs();
+      const buffer = await file.arrayBuffer();
+      let pdf;
+      try {
+        pdf = await pdfjsLib.getDocument({ data: buffer.slice(0) }).promise;
+      } catch (_) {
+        // Fallback without Web Worker (works even under strict file:// security)
+        pdf = await pdfjsLib.getDocument({ data: buffer.slice(0), disableWorker: true }).promise;
+      }
+
+      const pagesText = [];
+      for (let p = 1; p <= pdf.numPages; p++) {
+        if (onProgress) onProgress(Math.round((p / pdf.numPages) * 100), `กำลังอ่านหน้า ${p}/${pdf.numPages}...`);
+        const page = await pdf.getPage(p);
+        const viewport = page.getViewport({ scale: 1.0 });
+        const pageW = viewport.width;
+        const pageH = viewport.height;
+        const content = await page.getTextContent();
+
+        const rawItems = content.items
+          .filter(it => it.str && it.str.trim().length > 0)
+          .map(it => {
+            const x = it.transform[4];
+            const y = it.transform[5];
+            const fs = Math.hypot(it.transform[0], it.transform[1]) || 10;
+            const w = it.width || (it.str.length * fs * 0.45);
+            return { str: it.str, x, y, w, fs };
+          });
+
+        if (!rawItems.length) continue;
+
+        const sizes = rawItems.map(i => i.fs).sort((a, b) => a - b);
+        const bodyFs = sizes[Math.floor(sizes.length * 0.5)] || 10;
+
+        const items = rawItems.filter(it => {
+          const s = it.str.trim();
+          if ((it.y < pageH * 0.055 || it.y > pageH * 0.955) && s.length < 60) {
+            if (/^(page\s*\d+|\d+|nature|www\.|https?:)/i.test(s) || s.length < 25) return false;
+          }
+          if (it.fs < bodyFs * 0.78 && /^[\d,\-\u2013\u2014.\s¹²³⁴⁵⁶⁷⁸⁹⁰†‡*]+$/.test(s)) {
+            return false;
+          }
+          return true;
+        });
+
+        const midX = pageW * 0.5;
+        let leftCount = 0, rightCount = 0, spanCount = 0;
+        for (const it of items) {
+          const rightEdge = it.x + it.w;
+          if (rightEdge < midX + 8) leftCount++;
+          else if (it.x > midX - 8) rightCount++;
+          else spanCount++;
+        }
+        const isTwoCol = leftCount > 15 && rightCount > 15 && (leftCount + rightCount) > spanCount * 2.5;
+
+        const buildColumnParagraphs = (colItems) => {
+          if (!colItems.length) return '';
+          colItems.sort((a, b) => b.y - a.y || a.x - b.x);
+          const lines = [];
+          for (const it of colItems) {
+            let line = lines.find(l => Math.abs(l.y - it.y) <= Math.max(3, bodyFs * 0.45));
+            if (!line) {
+              line = { y: it.y, fs: it.fs, items: [] };
+              lines.push(line);
+            }
+            line.items.push(it);
+          }
+          lines.sort((a, b) => b.y - a.y);
+
+          const gaps = [];
+          for (let i = 1; i < lines.length; i++) {
+            const g = lines[i - 1].y - lines[i].y;
+            if (g > 2 && g < bodyFs * 3.5) gaps.push(g);
+          }
+          gaps.sort((a, b) => a - b);
+          const medGap = gaps.length ? gaps[Math.floor(gaps.length * 0.5)] : bodyFs * 1.3;
+
+          const paragraphs = [];
+          let currentPara = '';
+
+          for (let i = 0; i < lines.length; i++) {
+            const ln = lines[i];
+            ln.items.sort((a, b) => a.x - b.x);
+
+            let text = '';
+            for (let j = 0; j < ln.items.length; j++) {
+              const cur = ln.items[j];
+              if (j > 0) {
+                const prev = ln.items[j - 1];
+                const gapX = cur.x - (prev.x + prev.w);
+                if (gapX > cur.fs * 0.16 && !text.endsWith(' ') && !cur.str.startsWith(' ')) {
+                  text += ' ';
+                }
+              }
+              text += cur.str;
+            }
+            text = text.replace(/[¹²³⁴⁵⁶⁷⁸⁹⁰]+/g, '').trim();
+            if (!text) continue;
+
+            const prevGap = i > 0 ? (lines[i - 1].y - ln.y) : 0;
+            const isNewPara = i === 0 || prevGap > medGap * 1.48;
+
+            if (isNewPara && currentPara) {
+              paragraphs.push(currentPara.trim());
+              currentPara = text;
+            } else if (!currentPara) {
+              currentPara = text;
+            } else {
+              if (/[a-zA-Z]-$/.test(currentPara) && /^[a-z]/.test(text)) {
+                currentPara = currentPara.slice(0, -1) + text;
+              } else {
+                currentPara += ' ' + text;
+              }
+            }
+          }
+          if (currentPara) paragraphs.push(currentPara.trim());
+          return paragraphs.join('\n\n');
+        };
+
+        if (isTwoCol) {
+          const topSpanItems = items.filter(it => it.x < midX - 15 && (it.x + it.w) > midX + 15);
+          const lowestTopSpanY = topSpanItems.length ? Math.min(...topSpanItems.map(i => i.y)) : pageH + 10;
+
+          const topItems = items.filter(it => it.y >= lowestTopSpanY - 2);
+          const bodyItems = items.filter(it => it.y < lowestTopSpanY - 2);
+          const leftItems = bodyItems.filter(it => (it.x + it.w * 0.5) < midX);
+          const rightItems = bodyItems.filter(it => (it.x + it.w * 0.5) >= midX);
+
+          const parts = [
+            buildColumnParagraphs(topItems),
+            buildColumnParagraphs(leftItems),
+            buildColumnParagraphs(rightItems)
+          ].filter(Boolean);
+          pagesText.push(parts.join('\n\n'));
+        } else {
+          pagesText.push(buildColumnParagraphs(items));
+        }
+      }
+
+      return pagesText.join('\n\n');
+    }
+
+    function cleanRawInput(raw, fileExt) {
+      let text = String(raw || '').replace(/\r\n?/g, '\n');
+      if (fileExt === 'lrc' || /\[\d{1,2}:\d{2}(?:\.\d{1,3})?\]/.test(text)) {
+        text = text
+          .split('\n')
+          .map(l => l.replace(/\[\d{1,2}:\d{2}(?:\.\d{1,3})?\]/g, '').replace(/^\[(ti|ar|al|by|offset):.*\]$/i, '').trim())
+          .filter(Boolean)
+          .join('\n');
+      } else if (fileExt === 'srt') {
+        text = text
+          .split('\n')
+          .filter(l => !/^\d+$/.test(l.trim()) && !/\d{2}:\d{2}:\d{2},\d{3}\s*-->/.test(l))
+          .join('\n');
+      }
+      return text;
+    }
+
+    function segmentTextSmart(rawText, strategy, fileExt) {
+      const cleaned = cleanRawInput(rawText, fileExt);
+      const rawLines = cleaned.split('\n').map(l => l.trim()).filter(Boolean);
+      if (!rawLines.length) return [];
+
+      let mode = strategy;
+      if (mode === 'auto') {
+        if (fileExt === 'lrc' || fileExt === 'srt') {
+          mode = 'line';
+        } else if (fileExt === 'pdf') {
+          mode = 'sentence';
+        } else {
+          const avgLen = rawLines.reduce((s, l) => s + l.length, 0) / rawLines.length;
+          const periodLines = rawLines.filter(l => /[.!?。！？]$/.test(l)).length;
+          mode = (avgLen < 48 && periodLines < rawLines.length * 0.35) ? 'line' : 'sentence';
+        }
+      }
+
+      if (mode === 'line') {
+        return rawLines.map(normalizeForTyping).filter(l => l.length > 0);
+      }
+
+      const paragraphs = cleaned
+        .split(/\n{2,}/)
+        .map(p => p.replace(/([a-zA-Z])-\n([a-z])/g, '$1$2').replace(/\n+/g, ' '))
+        .map(normalizeForTyping)
+        .filter(Boolean);
+
+      const abbrevProtected = (str) => {
+        const abbrevs = ['Fig', 'Eq', 'Dr', 'Mr', 'Mrs', 'Ms', 'Prof', 'vs', 'No', 'Vol', 'pp', 'al', 'etc', 'Inc', 'Ltd', 'St', 'Jan', 'Feb', 'Mar', 'Apr', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        let s = str;
+        s = s.replace(/\b(e\.g|i\.e|U\.S|a\.m|p\.m)\./gi, m => m.replace(/\./g, '§'));
+        const re = new RegExp(`\\b(${abbrevs.join('|')})\\.`, 'g');
+        s = s.replace(re, '$1§');
+        s = s.replace(/(\d)\.(\d)/g, '$1§$2');
+        s = s.replace(/\b([A-Z])\.(?=\s+[A-Z])/g, '$1§');
+        return s;
+      };
+
+      const sentences = [];
+      for (const para of paragraphs) {
+        const prot = abbrevProtected(para);
+        const parts = prot
+          .split(/(?<=[.!?]["')\]]*)\s+|(?<=[。！？])/)
+          .map(p => p.replace(/§/g, '.').trim())
+          .filter(Boolean);
+
+        for (const sent of parts) {
+          if (sent.length > 230) {
+            const subParts = sent.split(/(?<=[;:])\s+/);
+            for (const sp of subParts) {
+              if (sp.length > 240) {
+                const mid = Math.floor(sp.length / 2);
+                let splitIdx = -1;
+                const regex = /,\s+(?:and|but|which|whereas|while|because|although|however|instead|so)\s+/gi;
+                let m;
+                while ((m = regex.exec(sp)) !== null) {
+                  if (splitIdx === -1 || Math.abs(m.index - mid) < Math.abs(splitIdx - mid)) {
+                    splitIdx = m.index + 1;
+                  }
+                }
+                if (splitIdx > 40 && sp.length - splitIdx > 40) {
+                  sentences.push(sp.slice(0, splitIdx).trim());
+                  sentences.push(sp.slice(splitIdx).trim());
+                } else {
+                  sentences.push(sp.trim());
+                }
+              } else if (sp.trim()) {
+                sentences.push(sp.trim());
+              }
+            }
+          } else {
+            sentences.push(sent);
+          }
+        }
+      }
+
+      return sentences.filter(s => s.length >= 2);
+    }
+
+    /* =========================================================================
+       5. NATURAL TRANSLATION ENGINE (Gemini AI + Context-Batch Free)
+       ========================================================================= */
+    function detectSourceLangTag(lines) {
+      const sample = lines.slice(0, 6).join(' ');
+      if (/[\u3040-\u30FF]/.test(sample)) return 'JA';
+      if (/[\u4E00-\u9FFF]/.test(sample)) return 'ZH';
+      if (/[\uAC00-\uD7AF]/.test(sample)) return 'KO';
+      if (/[\u0E00-\u0E7F]/.test(sample)) return 'TH';
+      return 'EN';
+    }
+
+    function polishThaiTranslation(text) {
+      return normalizeForTyping(text)
+        .replace(/\s+([ๆฯ.,!?:;)])/g, '$1')
+        .replace(/([(])\s+/g, '$1')
+        .replace(/([\u0E00-\u0E7F])\s+([\u0E31\u0E33-\u0E3A\u0E47-\u0E4E])/g, '$1$2')
+        .trim();
+    }
+
+    async function translateWithGemini(lines, targetLang, style, apiKey, onProgress) {
+      const langNames = { th: 'ภาษาไทย', en: 'English', ja: 'Japanese', 'zh-CN': 'Simplified Chinese' };
+      const targetName = langNames[targetLang] || 'ภาษาไทย';
+      const styleGuide = {
+        natural: 'แปลให้ลื่นไหลเป็นธรรมชาติที่สุด เหมือนเจ้าของภาษาพูดหรือเล่าให้ฟังจริงๆ หลีกเลี่ยงสำนวนแปลตรงตัวที่แข็งทื่อ เรียบเรียงประโยคใหม่ตามธรรมชาติของภาษาปลายทาง',
+        lyrics: 'แปลแบบเนื้อเพลง ให้ภาษาสละสลวย มีจังหวะ เข้าถึงอารมณ์เพลง และอ่านลื่นหู',
+        academic: 'แปลบทความ/งานวิจัยให้คนไทยอ่านแล้วเข้าใจง่ายทันทีเหมือนคนอธิบายให้เพื่อนฟัง คงความหมายถูกต้องแม่นยำ สามารถทับศัพท์คำเทคนิคที่นิยมใช้ได้'
+      }[style] || '';
+
+      const srcTag = detectSourceLangTag(lines);
+      const needsReading = (srcTag === 'ZH' || srcTag === 'JA');
+
+      const results = [];
+      const BATCH = 15;
+
+      for (let i = 0; i < lines.length; i += BATCH) {
+        const chunk = lines.slice(i, i + BATCH);
+        const contextPrev = i > 0 ? lines.slice(Math.max(0, i - 2), i).join(' ') : '';
+        const pct = Math.min(95, Math.round((i / lines.length) * 100));
+        if (onProgress) onProgress(pct, `กำลังแปลด้วย Gemini AI (${i + 1}-${Math.min(i + BATCH, lines.length)} / ${lines.length})...`);
+
+        const prompt = `คุณคือนักแปลมืออาชีพ เป้าหมายคือแปลเป็น${targetName}
+แนวทางการแปล: ${styleGuide}
+${contextPrev ? `บริบทก่อนหน้า (ใช้อ้างอิงความต่อเนื่อง ไม่ต้องแปลซ้ำ): "${contextPrev}"` : ''}
+
+กติกาสำคัญ:
+1. อ่านทุกประโยคในรายการเชื่อมโยงกันเป็นเรื่องเดียวกัน เพื่อให้สรรพนามและใจความลื่นไหลไม่ขัดกัน
+2. ตอบกลับเป็น JSON Array เท่านั้น มีจำนวนสมาชิกเท่ากับ ${chunk.length} ตัวเป๊ะๆ เรียงตามลำดับ
+3. แต่ละสมาชิกเป็น object รูปแบบ {"sub": "คำแปลที่ลื่นไหล", "reading": "${needsReading ? 'คำอ่าน Pinyin หรือ Romaji' : ''}"}
+
+รายการต้นฉบับ:
+${JSON.stringify(chunk)}`;
+
+        const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+        let parsed = null;
+        let lastErr = null;
+
+        for (const model of models) {
+          try {
+            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: {
+                  temperature: 0.35,
+                  responseMimeType: 'application/json'
+                }
+              })
+            });
+            if (!resp.ok) {
+              const errJson = await resp.json().catch(() => ({}));
+              throw new Error(errJson.error?.message || `HTTP ${resp.status}`);
+            }
+            const data = await resp.json();
+            const rawOut = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            const jsonStr = rawOut.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
+            const arr = JSON.parse(jsonStr);
+            if (Array.isArray(arr) && arr.length === chunk.length) {
+              parsed = arr;
+              break;
+            }
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+
+        if (!parsed) throw lastErr || new Error('Gemini API แปลไม่สำเร็จ');
+        for (let k = 0; k < chunk.length; k++) {
+          const item = parsed[k] || {};
+          results.push({
+            orig: chunk[k],
+            sub: targetLang === 'th' ? polishThaiTranslation(item.sub || chunk[k]) : normalizeForTyping(item.sub || chunk[k]),
+            reading: normalizeForTyping(item.reading || '')
+          });
+        }
+      }
+      if (onProgress) onProgress(100, 'แปลเสร็จเรียบร้อย!');
+      return { lines: results, failedCount: 0 };
+    }
+
+    async function googleTranslateSingle(text, tl) {
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(tl)}&dt=t&dt=rm&q=${encodeURIComponent(text)}`;
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      const translated = (data[0] || []).map(seg => seg && seg[0] ? seg[0] : '').join('');
+      let reading = '';
+      if (Array.isArray(data[0])) {
+        const last = data[0][data[0].length - 1];
+        if (last && typeof last[3] === 'string') reading = last[3];
+      }
+      return { translated, reading };
+    }
+
+    async function myMemoryTranslateSingle(text, srcTag, tl) {
+      const slMap = { EN: 'en', ZH: 'zh-CN', JA: 'ja', KO: 'ko', TH: 'th' };
+      const sl = slMap[srcTag] || 'en';
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 480))}&langpair=${sl}|${tl}`;
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      return { translated: data?.responseData?.translatedText || text, reading: '' };
+    }
+
+    async function translateFreeContextBatch(lines, targetLang, onProgress) {
+      const srcTag = detectSourceLangTag(lines);
+      const results = [];
+      let failedCount = 0;
+      const BATCH = 6;
+
+      for (let i = 0; i < lines.length; i += BATCH) {
+        const chunk = lines.slice(i, i + BATCH);
+        const pct = Math.min(95, Math.round((i / lines.length) * 100));
+        if (onProgress) onProgress(pct, `กำลังแปลประโยคที่ ${i + 1}-${Math.min(i + BATCH, lines.length)} / ${lines.length}...`);
+
+        let batchMapped = null;
+        try {
+          const joined = chunk.join('\n\n');
+          const { translated } = await googleTranslateSingle(joined, targetLang);
+          const splitOut = translated.split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
+          if (splitOut.length === chunk.length) {
+            batchMapped = splitOut;
+          }
+        } catch (_) {}
+
+        if (batchMapped) {
+          for (let k = 0; k < chunk.length; k++) {
+            results.push({
+              orig: chunk[k],
+              sub: targetLang === 'th' ? polishThaiTranslation(batchMapped[k]) : normalizeForTyping(batchMapped[k]),
+              reading: ''
+            });
+          }
+        } else {
+          for (const line of chunk) {
+            try {
+              const r = await googleTranslateSingle(line, targetLang);
+              results.push({
+                orig: line,
+                sub: targetLang === 'th' ? polishThaiTranslation(r.translated) : normalizeForTyping(r.translated),
+                reading: normalizeForTyping(r.reading || '')
+              });
+            } catch (_) {
+              try {
+                const r2 = await myMemoryTranslateSingle(line, srcTag, targetLang);
+                results.push({
+                  orig: line,
+                  sub: targetLang === 'th' ? polishThaiTranslation(r2.translated) : normalizeForTyping(r2.translated),
+                  reading: ''
+                });
+              } catch (__) {
+                failedCount++;
+                results.push({ orig: line, sub: '', reading: '' });
+              }
+            }
+          }
+        }
+      }
+      if (onProgress) onProgress(100, 'แปลเสร็จเรียบร้อย!');
+      return { lines: results, failedCount };
+    }
+
+    /* =========================================================================
+       6. SOUND ENGINE
+       ========================================================================= */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playKeySound(type) {
+      if (!settings.sound) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        if (type === 'ok') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520 + Math.random() * 60, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.032);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.038);
+        } else if (type === 'err') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(170, now);
+          osc.frequency.exponentialRampToValueAtTime(95, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.095);
+        } else if (type === 'line') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(660, now);
+          osc.frequency.setValueAtTime(880, now + 0.055);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        } else if (type === 'pb') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(freq, now + idx * 0.08);
+            g.gain.setValueAtTime(0.09, now + idx * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+            o.connect(g).connect(ctx.destination);
+            o.start(now + idx * 0.08);
+            o.stop(now + idx * 0.08 + 0.26);
+          });
+        }
+      } catch (_) {}
+    }
+
+    /* =========================================================================
+       7. APP STATE & SETTINGS
+       ========================================================================= */
+    let settings = {
+      geminiApiKey: '',
+      sound: true,
+      monoEn: true,
+      fontSize: 'M'
+    };
+
+    let allDecks = [];
+    let allRecords = {};
+    let allMistakes = {};
+    let selectedDeckForMode = null;
+    let selectedMode = 'dual';
+    let editingDeckId = null;
+    let draftLines = [];
+    let uploadedFileName = '';
+    let uploadedFileExt = '';
+
+    let game = null;
+    let timerRAF = null;
+
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem('typeflow_settings_v2');
+        if (raw) settings = { ...settings, ...JSON.parse(raw) };
+      } catch (_) {}
+      applyFontSize(settings.fontSize);
+      updateSoundButton();
+    }
+    function saveSettings() {
+      try {
+        localStorage.setItem('typeflow_settings_v2', JSON.stringify(settings));
+      } catch (_) {}
+      applyFontSize(settings.fontSize);
+      updateSoundButton();
+    }
+    function applyFontSize(sz) {
+      settings.fontSize = sz;
+      const map = { S: '24px', M: '30px', L: '38px' };
+      document.documentElement.style.setProperty('--typing-size', map[sz] || '30px');
+    }
+    function updateSoundButton() {
+      document.getElementById('btnToggleSound').textContent = settings.sound ? '🔊' : '🔇';
+    }
+
+    function showToast(msg) {
+      const old = document.querySelector('.toast');
+      if (old) old.remove();
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function switchView(viewId) {
+      ['viewLobby', 'viewArena', 'viewResult'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+      if (viewId !== 'viewArena' && timerRAF) {
+        cancelAnimationFrame(timerRAF);
+        timerRAF = null;
+      }
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* =========================================================================
+       8. RENDER LOBBY (ANKI-STYLE DECK LIST)
+       ========================================================================= */
+    async function refreshData() {
+      allDecks = (await StorageEngine.getAll('decks')).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const recs = await StorageEngine.getAll('records');
+      allRecords = {};
+      for (const r of recs) allRecords[r.key] = r;
+
+      const mList = await StorageEngine.getAll('mistakes');
+      allMistakes = {};
+      for (const m of mList) allMistakes[m.word] = m;
+
+      const totalMistakeWords = mList.length;
+      document.getElementById('mistakeBadge').textContent = totalMistakeWords ? `(${totalMistakeWords})` : '';
+      renderDeckList();
+    }
+
+    function getBestPBForDeck(deckId) {
+      const modes = ['dual', 'flow', 'recall'];
+      let best = null;
+      for (const m of modes) {
+        const rec = allRecords[`${deckId}::${m}`];
+        if (rec && (!best || rec.bestTimeMs < best.bestTimeMs)) best = rec;
+      }
+      return best;
+    }
+
+    function renderDeckList() {
+      const query = document.getElementById('deckSearch').value.trim().toLowerCase();
+      const container = document.getElementById('deckList');
+      const filtered = allDecks.filter(d =>
+        d.title.toLowerCase().includes(query) || (d.langTag || '').toLowerCase().includes(query)
+      );
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p>${allDecks.length ? 'ไม่พบชุดฝึกพิมพ์ที่ค้นหา' : 'ยังไม่มีชุดฝึกพิมพ์ในคลังของคุณ'}</p>
+            <button class="btn btn-primary" id="btnEmptyAdd">+ นำเข้าไฟล์ หรือสร้างชุดแรกเลย</button>
+          </div>`;
+        const b = document.getElementById('btnEmptyAdd');
+        if (b) b.onclick = () => openImportModal(null);
+        return;
+      }
+
+      container.innerHTML = '';
+      for (const deck of filtered) {
+        const row = document.createElement('div');
+        row.className = 'deck-row';
+        const pb = getBestPBForDeck(deck.id);
+
+        row.innerHTML = `
+          <div class="deck-name-wrap">
+            <span class="lang-tag">${escapeHtml(deck.langTag || 'EN')}</span>
+            <span class="deck-title" title="${escapeHtml(deck.title)}">${escapeHtml(deck.title)}</span>
+          </div>
+          <div class="deck-count">${deck.lines.length}</div>
+          <div class="deck-pb ${pb ? '' : 'empty'}">${pb ? (pb.bestTimeMs / 1000).toFixed(2) + 's' : '—'}</div>
+          <div class="deck-actions">
+            <button class="btn btn-icon btn-ghost" data-edit="${deck.id}" title="แก้ไข">✏️</button>
+            <button class="btn btn-icon btn-ghost" data-del="${deck.id}" title="ลบ">🗑️</button>
+          </div>
+        `;
+
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('[data-edit]') || e.target.closest('[data-del]')) return;
+          openModeSelector(deck);
+        });
+        row.querySelector('[data-edit]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          openImportModal(deck);
+        });
+        row.querySelector('[data-del]').addEventListener('click', async (e) => {
+          e.stopPropagation();
+          if (!confirm(`ลบชุด "${deck.title}" ออกจากเครื่องถาวรใช่ไหม?`)) return;
+          await StorageEngine.delete('decks', deck.id);
+          await StorageEngine.delete('records', `${deck.id}::dual`);
+          await StorageEngine.delete('records', `${deck.id}::flow`);
+          await StorageEngine.delete('records', `${deck.id}::recall`);
+          showToast('ลบชุดฝึกพิมพ์เรียบร้อย');
+          await refreshData();
+        });
+
+        container.appendChild(row);
+      }
+    }
+
+    /* =========================================================================
+       9. MODE SELECTOR MODAL
+       ========================================================================= */
+    function openModeSelector(deck) {
+      selectedDeckForMode = deck;
+      document.getElementById('modeModalTitle').textContent = deck.title;
+      document.getElementById('modeModalMeta').textContent = `${deck.langTag || 'CUSTOM'} • ${deck.lines.length} ท่อน`;
+
+      const fmtPB = (m) => {
+        const r = allRecords[`${deck.id}::${m}`];
+        return r ? `PB: ${(r.bestTimeMs / 1000).toFixed(2)}s (${Math.round(r.bestCpm || 0)} CPM)` : 'PB: ยังไม่มีสถิติ';
+      };
+      document.getElementById('pbDual').textContent = fmtPB('dual');
+      document.getElementById('pbFlow').textContent = fmtPB('flow');
+      document.getElementById('pbRecall').textContent = fmtPB('recall');
+
+      document.querySelectorAll('.mode-card').forEach(c => {
+        c.classList.toggle('selected', c.dataset.mode === selectedMode);
+      });
+      openModal('modalMode');
+    }
+
+    document.querySelectorAll('.mode-card').forEach(card => {
+      card.addEventListener('click', () => {
+        selectedMode = card.dataset.mode;
+        document.querySelectorAll('.mode-card').forEach(c => c.classList.toggle('selected', c === card));
+      });
+    });
+
+    document.getElementById('btnStartPlay').addEventListener('click', () => {
+      if (!selectedDeckForMode) return;
+      closeModal('modalMode');
+      startGame(selectedDeckForMode, selectedMode, {
+        ghost: document.getElementById('optGhost').checked,
+        reading: document.getElementById('optReading').checked
+      });
+    });
+
+    /* =========================================================================
+       10. CORE TYPING ENGINE
+       ========================================================================= */
+    function startGame(deck, mode, opts = { ghost: true, reading: true }) {
+      const recordKey = `${deck.id}::${mode}`;
+      const existingPB = deck.isTemp ? null : (allRecords[recordKey] || null);
+
+      const steps = [];
+      deck.lines.forEach((ln, idx) => {
+        const origClean = normalizeForTyping(ln.orig);
+        const subClean = normalizeForTyping(ln.sub || '');
+        if (!origClean) return;
+
+        if (mode === 'dual' && subClean) {
+          steps.push({
+            lineIdx: idx,
+            phase: 'orig',
+            target: origClean,
+            subDisplay: subClean,
+            reading: ln.reading || '',
+            origRef: origClean
+          });
+          steps.push({
+            lineIdx: idx,
+            phase: 'sub',
+            target: subClean,
+            subDisplay: subClean,
+            reading: '',
+            origRef: origClean
+          });
+        } else {
+          steps.push({
+            lineIdx: idx,
+            phase: mode === 'recall' ? 'recall' : 'orig',
+            target: origClean,
+            subDisplay: subClean,
+            reading: ln.reading || '',
+            origRef: origClean
+          });
+        }
+      });
+
+      if (!steps.length) {
+        showToast('ชุดนี้ไม่มีข้อความสำหรับพิมพ์');
+        return;
+      }
+
+      game = {
+        deck,
+        mode,
+        opts,
+        recordKey,
+        existingPB,
+        steps,
+        stepIdx: 0,
+        started: false,
+        paused: false,
+        finishing: false,
+        startTime: 0,
+        pauseStart: 0,
+        totalPausedMs: 0,
+        stepStartElapsedMs: 0,
+        stepSplits: [],
+        totalTypedUnits: 0,
+        totalTargetUnits: steps.reduce((s, st) => s + splitToClusters(st.target).length, 0),
+        keystrokes: 0,
+        errorKeystrokes: 0,
+        lastWrongClusterIdx: -1,
+        runMistakes: {},
+        isComposing: false,
+        recallRevealed: false,
+        _prevValLen: 0
+      };
+
+      const modeNames = {
+        dual: 'โหมด 1: คาราโอเกะ 2 ภาษา',
+        flow: 'โหมด 2: โฟลว์ต่อเนื่อง',
+        recall: 'โหมด 3: จำจากซับ'
+      };
+      document.getElementById('arenaDeckTitle').textContent = deck.title;
+      document.getElementById('arenaModeBadge').textContent = modeNames[mode] || mode;
+      document.getElementById('btnRecallHint').classList.toggle('hidden', mode !== 'recall');
+
+      const showGhost = Boolean(opts.ghost && existingPB && existingPB.bestTimeMs > 0);
+      document.getElementById('ghostLane').classList.toggle('hidden', !showGhost);
+      if (showGhost) {
+        document.getElementById('ghostFill').style.width = '0%';
+        document.getElementById('ghostCar').style.left = '0%';
+        document.getElementById('ghostDelta').textContent = `PB ${(existingPB.bestTimeMs / 1000).toFixed(2)}s`;
+        document.getElementById('ghostDelta').style.color = 'var(--text-secondary)';
+      }
+
+      document.getElementById('youFill').style.width = '0%';
+      document.getElementById('youCar').style.left = '0%';
+      document.getElementById('youPct').textContent = '0%';
+      document.getElementById('statTimer').textContent = '0.00s';
+      document.getElementById('statSpeed').textContent = '0 CPM';
+      document.getElementById('statAcc').textContent = '100%';
+      document.getElementById('btnPause').textContent = '⏸ พัก';
+
+      switchView('viewArena');
+      renderCurrentStep('');
+      const inp = document.getElementById('typingInput');
+      inp.value = '';
+      inp.disabled = false;
+      inp.classList.remove('state-ok', 'state-err');
+      setTimeout(() => inp.focus(), 40);
+    }
+
+    function getElapsedMs() {
+      if (!game || !game.started) return 0;
+      const now = game.paused ? game.pauseStart : performance.now();
+      return Math.max(0, now - game.startTime - game.totalPausedMs);
+    }
+
+    function startTimerLoop() {
+      if (timerRAF) cancelAnimationFrame(timerRAF);
+      const tick = () => {
+        if (!game || game.finishing) return;
+        const ms = getElapsedMs();
+        document.getElementById('statTimer').textContent = (ms / 1000).toFixed(2) + 's';
+
+        const inp = document.getElementById('typingInput');
+        const curStep = game.steps[game.stepIdx];
+        let currentCorrect = 0;
+        if (curStep) {
+          const tCl = splitToClusters(curStep.target);
+          const uCl = splitToClusters(normalizeLiveInput(inp.value));
+          for (let i = 0; i < Math.min(tCl.length, uCl.length); i++) {
+            if (normalizeCluster(uCl[i]) === normalizeCluster(tCl[i])) currentCorrect++;
+          }
+        }
+        const doneUnits = game.totalTypedUnits + currentCorrect;
+        const minutes = ms / 60000;
+        const cpm = minutes > 0.004 ? Math.round(doneUnits / minutes) : 0;
+        document.getElementById('statSpeed').textContent = `${cpm} CPM`;
+
+        const pct = Math.min(100, Math.round((doneUnits / Math.max(1, game.totalTargetUnits)) * 100));
+        document.getElementById('youFill').style.width = pct + '%';
+        document.getElementById('youCar').style.left = pct + '%';
+        document.getElementById('youPct').textContent = pct + '%';
+
+        if (game.opts.ghost && game.existingPB && game.existingPB.bestTimeMs > 0) {
+          const ghostPct = Math.min(100, (ms / game.existingPB.bestTimeMs) * 100);
+          document.getElementById('ghostFill').style.width = ghostPct + '%';
+          document.getElementById('ghostCar').style.left = ghostPct + '%';
+
+          const expectedMsAtProgress = (doneUnits / Math.max(1, game.totalTargetUnits)) * game.existingPB.bestTimeMs;
+          const diffSec = (ms - expectedMsAtProgress) / 1000;
+          const deltaEl = document.getElementById('ghostDelta');
+          if (doneUnits > 0) {
+            const sign = diffSec <= 0 ? '' : '+';
+            deltaEl.textContent = `${sign}${diffSec.toFixed(2)}s`;
+            deltaEl.style.color = diffSec <= 0 ? 'var(--green)' : 'var(--red)';
+          }
+        }
+
+        if (!game.paused && !game.finishing) timerRAF = requestAnimationFrame(tick);
+      };
+      timerRAF = requestAnimationFrame(tick);
+    }
+
+    function extractWordAtClusterIndex(target, clusterIdx) {
+      const clusters = splitToClusters(target);
+      if (target.includes(' ')) {
+        let start = clusterIdx;
+        while (start > 0 && clusters[start - 1] !== ' ') start--;
+        let end = clusterIdx;
+        while (end < clusters.length && clusters[end] !== ' ') end++;
+        const w = clusters.slice(start, end).join('').replace(/^[^\p{L}\p{N}']+|[^\p{L}\p{N}']+$/gu, '');
+        return w || clusters[clusterIdx] || '';
+      }
+      if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+        try {
+          const lang = /[\u0E00-\u0E7F]/.test(target) ? 'th' : (/[\u4E00-\u9FFF]/.test(target) ? 'zh' : 'ja');
+          const seg = new Intl.Segmenter(lang, { granularity: 'word' });
+          let charPos = 0;
+          for (let i = 0; i < Math.min(clusterIdx, clusters.length); i++) charPos += clusters[i].length;
+          for (const s of seg.segment(target)) {
+            if (charPos >= s.index && charPos < s.index + s.segment.length) {
+              const w = s.segment.trim();
+              if (w) return w;
+            }
+          }
+        } catch (_) {}
+      }
+      const from = Math.max(0, clusterIdx - 1);
+      const to = Math.min(clusters.length, clusterIdx + 3);
+      return clusters.slice(from, to).join('').trim();
+    }
+
+    function renderCurrentStep(rawTypedValue) {
+      if (!game || game.stepIdx >= game.steps.length) {
+        return { allDone: false, hasAnyError: false, firstWrongIdx: -1 };
+      }
+      const typedValue = normalizeLiveInput(rawTypedValue);
+      const step = game.steps[game.stepIdx];
+      const deckLines = game.deck.lines;
+      const lineIdx = step.lineIdx;
+
+      document.getElementById('statProgress').textContent = `${lineIdx + 1} / ${deckLines.length}`;
+
+      const prevLine = lineIdx > 0 ? deckLines[lineIdx - 1].orig : '';
+      const nextLine = lineIdx + 1 < deckLines.length ? deckLines[lineIdx + 1].orig : '';
+      document.getElementById('stagePrev').textContent = prevLine ? `↑ ${prevLine}` : '';
+      document.getElementById('stageNext').textContent = nextLine ? `↓ ถัดไป: ${nextLine}` : '';
+
+      const badge = document.getElementById('phaseBadge');
+      const hintEl = document.getElementById('readingHint');
+      const subBox = document.getElementById('stageSubBox');
+      const subLabel = document.getElementById('stageSubLabel');
+      const subText = document.getElementById('stageSubText');
+
+      if (step.phase === 'sub') {
+        badge.className = 'phase-badge sub';
+        badge.textContent = '● สลับภาษา → พิมพ์ซับแปลด้านล่าง';
+        hintEl.textContent = '';
+        subBox.classList.add('active-sub', 'done-orig');
+        subLabel.textContent = 'ต้นฉบับ (พิมพ์เสร็จแล้ว ✓)';
+        subText.innerHTML = `<span class="orig-dim">${escapeHtml(step.origRef)}</span>`;
+      } else if (step.phase === 'recall') {
+        badge.className = 'phase-badge orig';
+        badge.textContent = '● โหมดจำจากซับ — พิมพ์ต้นฉบับ';
+        hintEl.textContent = (game.opts.reading && step.reading && game.recallRevealed) ? step.reading : '';
+        subBox.classList.remove('active-sub', 'done-orig');
+        subLabel.textContent = 'ความหมาย (ซับแปล)';
+        subText.textContent = step.subDisplay || '(ไม่มีซับ)';
+      } else {
+        badge.className = 'phase-badge orig';
+        badge.textContent = game.mode === 'dual' ? '● ขั้นที่ 1: พิมพ์ต้นฉบับ' : '● พิมพ์ต้นฉบับต่อเนื่อง';
+        hintEl.textContent = (game.opts.reading && step.reading) ? step.reading : '';
+        subBox.classList.remove('active-sub', 'done-orig');
+        subLabel.textContent = game.mode === 'dual' ? 'ขั้นที่ 2 (ซับที่ต้องพิมพ์ต่อ)' : 'ซับแปลความหมาย';
+        subText.textContent = step.subDisplay || '—';
+      }
+
+      const lineEl = document.getElementById('activeTypingLine');
+      const isAsciiOnly = /^[\x00-\x7F]+$/.test(step.target);
+      lineEl.classList.toggle('code-font', Boolean(settings.monoEn && isAsciiOnly));
+
+      const targetClusters = splitToClusters(step.target);
+      const typedClusters = splitToClusters(typedValue);
+
+      let html = '';
+      let hasAnyError = false;
+      let firstWrongIdx = -1;
+      let nextExpected = '';
+      let allDone = (typedClusters.length === targetClusters.length);
+
+      let caretIdx = typedClusters.length;
+      let caretMode = 'next';
+
+      for (let i = 0; i < targetClusters.length; i++) {
+        const tCl = targetClusters[i];
+        const isLastTyped = (i === typedClusters.length - 1);
+        const uCl = i < typedClusters.length ? typedClusters[i] : undefined;
+        const evalRes = evaluateCluster(uCl, tCl, isLastTyped);
+
+        if (evalRes.state !== 'done') allDone = false;
+        if (evalRes.state === 'wrong') {
+          hasAnyError = true;
+          if (firstWrongIdx === -1) firstWrongIdx = i;
+        }
+        if (evalRes.state === 'progress') {
+          caretIdx = i;
+          caretMode = 'active';
+          if (!nextExpected) nextExpected = evalRes.nextExpectedChar;
+        }
+        if (i === typedClusters.length && !nextExpected) {
+          nextExpected = [...tCl][0] || '';
+        }
+
+        const isSpace = tCl === ' ';
+        const hiddenRecall = (step.phase === 'recall' && !game.recallRevealed && evalRes.state === 'untyped');
+
+        let cls = 'cl';
+        if (isSpace) cls += ' is-space';
+        if (evalRes.state === 'done') cls += ' done';
+        else if (evalRes.state === 'wrong') cls += ' wrong';
+        if (i === caretIdx) cls += (caretMode === 'active' ? ' active-caret' : ' next-caret');
+
+        const displayBase = hiddenRecall ? (isSpace ? ' ' : '•') : escapeHtml(tCl);
+        const overlayHtml = (evalRes.overlay && !hiddenRecall)
+          ? `<span class="cl-over${evalRes.clipTail ? ' clip-tail' : ''}">${escapeHtml(evalRes.overlay)}</span>`
+          : '';
+
+        html += `<span class="${cls}"><span class="cl-base">${displayBase}</span>${overlayHtml}</span>`;
+      }
+
+      if (typedClusters.length > targetClusters.length) {
+        hasAnyError = true;
+        allDone = false;
+        const extra = typedClusters.slice(targetClusters.length).join('');
+        html += `<span class="cl wrong"><span class="cl-base">${escapeHtml(extra)}</span></span>`;
+      }
+
+      lineEl.innerHTML = html;
+
+      const inp = document.getElementById('typingInput');
+      inp.classList.toggle('state-err', hasAnyError);
+      inp.classList.toggle('state-ok', !hasAnyError && typedValue.length > 0);
+
+      const chip = document.getElementById('nextKeyChip');
+      if (hasAnyError) {
+        chip.textContent = '⌫ แก้คำที่ขึ้นสีแดง';
+        chip.style.color = 'var(--red)';
+      } else if (nextExpected === ' ') {
+        chip.textContent = 'Spacebar';
+        chip.style.color = 'var(--cyan)';
+      } else {
+        chip.textContent = nextExpected || '✓';
+        chip.style.color = 'var(--cyan)';
+      }
+
+      return { allDone, hasAnyError, firstWrongIdx };
+    }
+
+    async function handleTypingInput() {
+      if (!game || game.paused || game.isComposing || game.finishing || game.stepIdx >= game.steps.length) return;
+      const inp = document.getElementById('typingInput');
+      const val = inp.value;
+
+      if (!game.started && val.length > 0) {
+        game.started = true;
+        game.startTime = performance.now();
+        game.stepStartElapsedMs = 0;
+        startTimerLoop();
+      }
+
+      const prevLen = game._prevValLen || 0;
+      const isAdding = val.length > prevLen;
+      game._prevValLen = val.length;
+
+      const { allDone, hasAnyError, firstWrongIdx } = renderCurrentStep(val);
+
+      if (isAdding) {
+        game.keystrokes++;
+        if (hasAnyError) {
+          game.errorKeystrokes++;
+          playKeySound('err');
+          if (firstWrongIdx !== -1 && firstWrongIdx !== game.lastWrongClusterIdx) {
+            game.lastWrongClusterIdx = firstWrongIdx;
+            const word = extractWordAtClusterIndex(game.steps[game.stepIdx].target, firstWrongIdx);
+            if (word) {
+              game.runMistakes[word] = (game.runMistakes[word] || 0) + 1;
+            }
+          }
+        } else {
+          playKeySound('ok');
+          game.lastWrongClusterIdx = -1;
+        }
+      } else if (!hasAnyError) {
+        game.lastWrongClusterIdx = -1;
+      }
+
+      const acc = game.keystrokes > 0
+        ? Math.max(0, Math.round(((game.keystrokes - game.errorKeystrokes) / game.keystrokes) * 100))
+        : 100;
+      document.getElementById('statAcc').textContent = acc + '%';
+
+      if (allDone) {
+        await advanceStep(false);
+      }
+    }
+
+    async function advanceStep(skipped = false) {
+      if (!game || game.finishing || game.stepIdx >= game.steps.length) return;
+      const step = game.steps[game.stepIdx];
+      const elapsed = getElapsedMs();
+      const stepDurationMs = Math.max(100, elapsed - game.stepStartElapsedMs);
+      const units = splitToClusters(step.target).length;
+      const stepCpm = skipped ? 0 : Math.round((units / (stepDurationMs / 60000)));
+
+      game.totalTypedUnits += units;
+      game.stepSplits.push({
+        label: `ท่อน ${step.lineIdx + 1}${step.phase === 'sub' ? ' (ซับ)' : ''}`,
+        elapsedMs: elapsed,
+        cpm: stepCpm
+      });
+      game.stepStartElapsedMs = elapsed;
+      game.stepIdx++;
+      game._prevValLen = 0;
+      game.lastWrongClusterIdx = -1;
+      game.recallRevealed = false;
+
+      const inp = document.getElementById('typingInput');
+      inp.value = '';
+      inp.classList.remove('state-ok', 'state-err');
+
+      if (game.stepIdx >= game.steps.length) {
+        game.finishing = true;
+        inp.disabled = true;
+        await finishGame();
+      } else {
+        playKeySound('line');
+        renderCurrentStep('');
+        inp.focus();
+      }
+    }
+
+    async function finishGame() {
+      const totalMs = getElapsedMs();
+      if (timerRAF) { cancelAnimationFrame(timerRAF); timerRAF = null; }
+
+      const minutes = Math.max(0.001, totalMs / 60000);
+      const avgCpm = Math.round(game.totalTypedUnits / minutes);
+      const acc = game.keystrokes > 0
+        ? Math.max(0, Math.round(((game.keystrokes - game.errorKeystrokes) / game.keystrokes) * 100))
+        : 100;
+
+      const prevPB = game.existingPB;
+      const isTrackable = !game.deck.isTemp && totalMs > 0;
+      const isNewPB = isTrackable && (!prevPB || totalMs < prevPB.bestTimeMs);
+      let savedPBMs = prevPB ? prevPB.bestTimeMs : totalMs;
+
+      if (isNewPB) {
+        savedPBMs = totalMs;
+        await StorageEngine.put('records', {
+          key: game.recordKey,
+          deckId: game.deck.id,
+          mode: game.mode,
+          bestTimeMs: totalMs,
+          bestCpm: avgCpm,
+          bestAcc: acc,
+          updatedAt: Date.now()
+        });
+      }
+
+      for (const [word, count] of Object.entries(game.runMistakes)) {
+        const existing = await StorageEngine.get('mistakes', word);
+        await StorageEngine.put('mistakes', {
+          word,
+          count: (existing ? existing.count : 0) + count,
+          lastAt: Date.now()
+        });
+      }
+
+      await refreshData();
+
+      document.getElementById('resDeckTitle').textContent = game.deck.title;
+      document.getElementById('resModeText').textContent = document.getElementById('arenaModeBadge').textContent;
+      document.getElementById('resTime').textContent = (totalMs / 1000).toFixed(2) + 's';
+      document.getElementById('resSpeed').textContent = `${avgCpm} CPM`;
+      document.getElementById('resAcc').textContent = `${acc}%`;
+      document.getElementById('resPB').textContent = isTrackable ? (savedPBMs / 1000).toFixed(2) + 's' : '—';
+
+      const pbBanner = document.getElementById('pbBanner');
+      if (isNewPB) {
+        pbBanner.classList.remove('hidden');
+        const fasterTxt = prevPB
+          ? `ทำได้ ${(totalMs / 1000).toFixed(2)} วินาที — เร็วกว่าสถิติเดิม ${((prevPB.bestTimeMs - totalMs) / 1000).toFixed(2)} วินาที!`
+          : `บันทึกสถิติแรกไว้ที่ ${(totalMs / 1000).toFixed(2)} วินาที — รอบหน้ากดให้ไวกว่านี้อีก!`;
+        document.getElementById('pbBannerSub').textContent = fasterTxt;
+        playKeySound('pb');
+        launchConfetti();
+      } else {
+        pbBanner.classList.add('hidden');
+        playKeySound('line');
+      }
+
+      renderSpeedChart(game.stepSplits);
+
+      const mEntries = Object.entries(game.runMistakes).sort((a, b) => b[1] - a[1]);
+      const mBox = document.getElementById('resMistakesBox');
+      const mChips = document.getElementById('resMistakeChips');
+      const drillBtn = document.getElementById('btnDrillThisRun');
+
+      if (mEntries.length) {
+        mBox.classList.remove('hidden');
+        drillBtn.classList.remove('hidden');
+        mChips.innerHTML = mEntries.map(([w, c]) =>
+          `<span class="mistake-chip">${escapeHtml(w)} <span class="cnt">×${c}</span></span>`
+        ).join('');
+      } else {
+        mBox.classList.remove('hidden');
+        drillBtn.classList.add('hidden');
+        mChips.innerHTML = `<span style="color:var(--green);font-size:14px;">✨ สุดยอด! รอบนี้ไม่มีคำผิดเลย</span>`;
+      }
+
+      switchView('viewResult');
+    }
+
+    function renderSpeedChart(splits) {
+      const container = document.getElementById('speedChartContainer');
+      if (!splits.length) { container.innerHTML = ''; return; }
+      const W = 720, H = 155, padL = 38, padR = 18, padT = 22, padB = 26;
+      const maxCpm = Math.max(60, ...splits.map(s => s.cpm)) * 1.18;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const pts = splits.map((s, idx) => {
+        const x = splits.length === 1 ? padL + plotW / 2 : padL + (idx / (splits.length - 1)) * plotW;
+        const y = padT + plotH - (s.cpm / maxCpm) * plotH;
+        return { x, y, ...s };
+      });
+
+      const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+      const areaD = `${lineD} L ${pts[pts.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${pts[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+          <defs>
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#34d399" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#34d399" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+          <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#1e293b" stroke-dasharray="3,3" />
+          <line x1="${padL}" y1="${padT + plotH / 2}" x2="${W - padR}" y2="${padT + plotH / 2}" stroke="#1e293b" stroke-dasharray="3,3" />
+          <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#334155" />
+          <text x="4" y="${padT + 4}" fill="#64748b" font-size="10" font-family="monospace">${Math.round(maxCpm)}</text>
+          <text x="4" y="${padT + plotH / 2 + 4}" fill="#64748b" font-size="10" font-family="monospace">${Math.round(maxCpm / 2)}</text>
+          <text x="4" y="${padT + plotH + 3}" fill="#64748b" font-size="10" font-family="monospace">0</text>
+          ${pts.length > 1 ? `<path d="${areaD}" fill="url(#areaGrad)" />` : ''}
+          ${pts.length > 1 ? `<path d="${lineD}" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+          ${pts.map(p => `
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#38bdf8" stroke="#090b10" stroke-width="1.5">
+              <title>${escapeHtml(p.label)}: ${p.cpm} CPM</title>
+            </circle>
+            ${pts.length <= 16 ? `<text x="${p.x.toFixed(1)}" y="${Math.max(12, p.y - 8).toFixed(1)}" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">${p.cpm}</text>` : ''}
+          `).join('')}
+        </svg>`;
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      canvas.classList.remove('hidden');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#34d399', '#38bdf8', '#fbbf24', '#f87171', '#a78bfa'];
+      const particles = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        vx: (Math.random() - 0.5) * 6,
+        vy: 3 + Math.random() * 5,
+        size: 5 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.25
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.08;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        }
+        frames++;
+        if (frames < 140) requestAnimationFrame(draw);
+        else canvas.classList.add('hidden');
+      }
+      requestAnimationFrame(draw);
+    }
+
+    /* =========================================================================
+       11. IMPORT, EDIT & REVIEW MODAL LOGIC
+       ========================================================================= */
+    function openImportModal(existingDeck) {
+      editingDeckId = existingDeck ? existingDeck.id : null;
+      uploadedFileName = '';
+      uploadedFileExt = '';
+      document.getElementById('fileInput').value = '';
+      document.getElementById('importProgressWrap').classList.add('hidden');
+
+      const statusEl = document.getElementById('translatorStatusInfo');
+      if (settings.geminiApiKey) {
+        statusEl.innerHTML = `<span style="color:var(--green);font-weight:600;">⚡ Gemini AI พร้อมใช้งาน</span> (แปลธรรมชาติตามบริบท)`;
+      } else {
+        statusEl.innerHTML = `<span style="color:var(--cyan);font-weight:600;">🌐 ระบบแปลฟรีอัตโนมัติ</span> (ใส่ Gemini Key ในตั้งค่าเพื่อแปลเนียนขึ้นได้)`;
+      }
+
+      if (existingDeck) {
+        document.getElementById('importModalTitle').textContent = `แก้ไขชุด: ${existingDeck.title}`;
+        draftLines = existingDeck.lines.map(l => ({ ...l }));
+        document.getElementById('rawTextInput').value = existingDeck.lines.map(l => l.orig).join('\n');
+        document.getElementById('deckNameInput').value = existingDeck.title;
+        document.getElementById('deckLangTagInput').value = existingDeck.langTag || '';
+        document.getElementById('importStep1').classList.add('hidden');
+        document.getElementById('importStep2').classList.remove('hidden');
+        renderReviewList();
+      } else {
+        document.getElementById('importModalTitle').textContent = 'นำเข้าไฟล์ / สร้างชุดฝึกพิมพ์';
+        document.getElementById('rawTextInput').value = '';
+        document.getElementById('importStep1').classList.remove('hidden');
+        document.getElementById('importStep2').classList.add('hidden');
+      }
+      openModal('modalImport');
+    }
+
+    function setImportProgress(pct, label) {
+      document.getElementById('importProgressWrap').classList.remove('hidden');
+      document.getElementById('importProgressFill').style.width = pct + '%';
+      document.getElementById('importProgressLabel').textContent = label;
+      document.getElementById('importProgressPct').textContent = pct + '%';
+    }
+
+    async function handleSelectedFile(file) {
+      if (!file) return;
+      uploadedFileName = file.name.replace(/\.[^.]+$/, '');
+      uploadedFileExt = (file.name.split('.').pop() || '').toLowerCase();
+
+      try {
+        if (uploadedFileExt === 'pdf') {
+          setImportProgress(10, 'กำลังโหลดตัวอ่าน PDF...');
+          const text = await extractTextFromPDF(file, (pct, msg) => setImportProgress(pct, msg));
+          document.getElementById('rawTextInput').value = text;
+          document.getElementById('splitStrategy').value = 'sentence';
+          document.getElementById('importProgressWrap').classList.add('hidden');
+          showToast(`อ่านไฟล์ PDF "${file.name}" สำเร็จ!`);
+        } else {
+          const text = await file.text();
+          document.getElementById('rawTextInput').value = text;
+          if (uploadedFileExt === 'lrc' || uploadedFileExt === 'srt') {
+            document.getElementById('splitStrategy').value = 'line';
+          }
+          showToast(`โหลดไฟล์ "${file.name}" เรียบร้อย`);
+        }
+      } catch (err) {
+        document.getElementById('importProgressWrap').classList.add('hidden');
+        alert(err.message || 'ไม่สามารถอ่านไฟล์นี้ได้');
+      }
+    }
+
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      if (e.dataTransfer.files?.[0]) handleSelectedFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files?.[0]) handleSelectedFile(e.target.files[0]);
+    });
+
+    document.getElementById('btnProcessAndTranslate').addEventListener('click', async () => {
+      const raw = document.getElementById('rawTextInput').value.trim();
+      if (!raw) { showToast('กรุณาเลือกไฟล์หรือวางข้อความก่อนครับ'); return; }
+
+      const strategy = document.getElementById('splitStrategy').value;
+      const targetLang = document.getElementById('targetLangSelect').value;
+      const style = document.getElementById('translateStyle').value;
+      const maxLines = parseInt(document.getElementById('maxLinesSelect').value, 10) || 30;
+
+      let lines = segmentTextSmart(raw, strategy, uploadedFileExt);
+      if (!lines.length) { showToast('ไม่พบข้อความที่ใช้งานได้'); return; }
+      if (lines.length > maxLines) lines = lines.slice(0, maxLines);
+
+      const btn = document.getElementById('btnProcessAndTranslate');
+      btn.disabled = true;
+
+      try {
+        let failedCount = 0;
+        if (targetLang === 'none') {
+          draftLines = lines.map(l => ({ orig: l, sub: '', reading: '' }));
+        } else if (settings.geminiApiKey) {
+          try {
+            const res = await translateWithGemini(lines, targetLang, style, settings.geminiApiKey, setImportProgress);
+            draftLines = res.lines;
+            failedCount = res.failedCount;
+          } catch (aiErr) {
+            showToast(`Gemini API ขัดข้อง (${aiErr.message}) — สลับไปใช้ระบบแปลฟรีแทน`);
+            const res = await translateFreeContextBatch(lines, targetLang, setImportProgress);
+            draftLines = res.lines;
+            failedCount = res.failedCount;
+          }
+        } else {
+          const res = await translateFreeContextBatch(lines, targetLang, setImportProgress);
+          draftLines = res.lines;
+          failedCount = res.failedCount;
+        }
+
+        if (failedCount > 0) {
+          showToast(`แปลไม่สำเร็จ ${failedCount} ท่อน (อาจออฟไลน์หรือถูกบล็อก) — พิมพ์ซับเองในหน้าถัดไปได้เลย`);
+        }
+
+        const srcTag = detectSourceLangTag(lines);
+        const dstTagMap = { th: 'TH', en: 'EN', ja: 'JA', 'zh-CN': 'ZH', none: 'RAW' };
+        if (!editingDeckId) {
+          document.getElementById('deckNameInput').value = uploadedFileName || lines[0].slice(0, 32);
+          document.getElementById('deckLangTagInput').value = targetLang === 'none' ? srcTag : `${srcTag} → ${dstTagMap[targetLang] || targetLang.toUpperCase()}`;
+        }
+
+        document.getElementById('importProgressWrap').classList.add('hidden');
+        document.getElementById('importStep1').classList.add('hidden');
+        document.getElementById('importStep2').classList.remove('hidden');
+        renderReviewList();
+      } catch (err) {
+        alert('เกิดข้อผิดพลาดระหว่างประมวลผล: ' + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function renderReviewList() {
+      const list = document.getElementById('reviewList');
+      document.getElementById('reviewCountLabel').textContent = draftLines.length;
+      list.innerHTML = '';
+
+      draftLines.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'review-item';
+        div.innerHTML = `
+          <div class="review-item-head">
+            <span>ท่อนที่ ${idx + 1}</span>
+            <div style="display:flex;gap:4px;">
+              ${idx < draftLines.length - 1 ? `<button class="btn btn-sm btn-ghost" data-merge="${idx}" title="รวมกับท่อนถัดไป">⤵ รวม</button>` : ''}
+              <button class="btn btn-sm btn-ghost" data-rm="${idx}" style="color:var(--red);">ลบ</button>
+            </div>
+          </div>
+          <input type="text" data-field="orig" data-idx="${idx}" value="${escapeHtml(item.orig)}" placeholder="ข้อความต้นฉบับ" />
+          <input type="text" data-field="sub" data-idx="${idx}" value="${escapeHtml(item.sub || '')}" placeholder="ซับแปลภาษา (แก้ไขให้ลื่นไหลตามชอบได้เลย)" style="color:#a7f3d0;" />
+        `;
+        list.appendChild(div);
+      });
+
+      list.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          const i = parseInt(e.target.dataset.idx, 10);
+          const f = e.target.dataset.field;
+          if (draftLines[i]) draftLines[i][f] = e.target.value;
+        });
+      });
+      list.querySelectorAll('[data-rm]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const i = parseInt(e.target.dataset.rm, 10);
+          draftLines.splice(i, 1);
+          renderReviewList();
+        });
+      });
+      list.querySelectorAll('[data-merge]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const i = parseInt(e.target.dataset.merge, 10);
+          if (draftLines[i] && draftLines[i + 1]) {
+            draftLines[i].orig = (draftLines[i].orig + ' ' + draftLines[i + 1].orig).trim();
+            draftLines[i].sub = (draftLines[i].sub + ' ' + draftLines[i + 1].sub).trim();
+            draftLines.splice(i + 1, 1);
+            renderReviewList();
+          }
+        });
+      });
+    }
+
+    document.getElementById('btnAddManualLine').addEventListener('click', () => {
+      draftLines.push({ orig: '', sub: '', reading: '' });
+      renderReviewList();
+      const list = document.getElementById('reviewList');
+      list.scrollTop = list.scrollHeight;
+    });
+
+    document.getElementById('btnBackToStep1').addEventListener('click', () => {
+      document.getElementById('importStep2').classList.add('hidden');
+      document.getElementById('importStep1').classList.remove('hidden');
+    });
+
+    document.getElementById('btnSaveDeck').addEventListener('click', async () => {
+      const title = document.getElementById('deckNameInput').value.trim();
+      if (!title) { showToast('กรุณาตั้งชื่อชุดฝึกพิมพ์'); return; }
+      const cleanLines = draftLines
+        .map(l => ({
+          orig: normalizeForTyping(l.orig),
+          sub: normalizeForTyping(l.sub || ''),
+          reading: normalizeForTyping(l.reading || '')
+        }))
+        .filter(l => l.orig.length > 0);
+
+      if (!cleanLines.length) { showToast('ต้องมีอย่างน้อย 1 ท่อน'); return; }
+
+      const deck = {
+        id: editingDeckId || ('deck-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+        title,
+        langTag: document.getElementById('deckLangTagInput').value.trim() || 'EN → TH',
+        createdAt: Date.now(),
+        lines: cleanLines
+      };
+
+      await StorageEngine.put('decks', deck);
+      closeModal('modalImport');
+      showToast(`บันทึก "${title}" ลงเครื่องเรียบร้อย!`);
+      await refreshData();
+    });
+
+    /* =========================================================================
+       12. MISTAKE BANK & MISTAKE DRILL
+       ========================================================================= */
+    function openMistakesModal() {
+      const list = Object.values(allMistakes).sort((a, b) => b.count - a.count);
+      const body = document.getElementById('mistakesModalBody');
+      if (!list.length) {
+        body.innerHTML = `<p style="color:var(--text-secondary);text-align:center;padding:24px 0;">ยังไม่มีประวัติคำที่พิมพ์ผิดบ่อย เล่นสักรอบแล้วระบบจะเก็บจุดอ่อนให้อัตโนมัติครับ</p>`;
+        document.getElementById('btnStartMistakeDrill').disabled = true;
+      } else {
+        document.getElementById('btnStartMistakeDrill').disabled = false;
+        body.innerHTML = `
+          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:12px;">
+            รวมคำที่คุณพิมพ์พลาดบ่อยที่สุด กด "เข้าโหมดซ่อมคำผิด" เพื่อสร้างด่านย้ำเฉพาะคำเหล่านี้ทันที:
+          </p>
+          <div class="mistake-chips">
+            ${list.slice(0, 35).map(m => `<span class="mistake-chip">${escapeHtml(m.word)} <span class="cnt">×${m.count}</span></span>`).join('')}
+          </div>`;
+      }
+      openModal('modalMistakes');
+    }
+
+    function launchMistakeDrill(words) {
+      if (!words.length) return;
+      const lines = [];
+      for (let i = 0; i < words.length; i += 4) {
+        const group = words.slice(i, i + 4);
+        lines.push({
+          orig: group.join(' '),
+          sub: 'ซ่อมคำที่พลาดบ่อย — เน้นความแม่นยำก่อนแล้วเร่งสปีด',
+          reading: ''
+        });
+      }
+      const drillDeck = {
+        id: 'drill-temp',
+        isTemp: true,
+        title: '🔥 โหมดซ่อมคำผิด (Mistake Drill)',
+        langTag: 'DRILL',
+        lines
+      };
+      startGame(drillDeck, 'flow', { ghost: false, reading: false });
+    }
+
+    document.getElementById('btnStartMistakeDrill').addEventListener('click', () => {
+      const topWords = Object.values(allMistakes).sort((a, b) => b.count - a.count).slice(0, 16).map(m => m.word);
+      closeModal('modalMistakes');
+      launchMistakeDrill(topWords);
+    });
+
+    document.getElementById('btnClearMistakes').addEventListener('click', async () => {
+      if (!confirm('ล้างสถิติคำที่ผิดบ่อยทั้งหมดใช่ไหม?')) return;
+      await StorageEngine.clear('mistakes');
+      await refreshData();
+      openMistakesModal();
+      showToast('ล้างคลังคำผิดเรียบร้อย');
+    });
+
+    document.getElementById('btnDrillThisRun').addEventListener('click', () => {
+      if (!game) return;
+      const words = Object.entries(game.runMistakes).sort((a, b) => b[1] - a[1]).map(e => e[0]);
+      launchMistakeDrill(words);
+    });
+
+    /* =========================================================================
+       13. BACKUP / RESTORE JSON (with SHA-256 Checksum) & SETTINGS
+       ========================================================================= */
+    async function computeSha256(str) {
+      try {
+        if (!crypto || !crypto.subtle) return '';
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      } catch (_) {
+        return '';
+      }
+    }
+
+    document.getElementById('btnExportBackup').addEventListener('click', async () => {
+      const coreData = {
+        decks: await StorageEngine.getAll('decks'),
+        records: await StorageEngine.getAll('records'),
+        mistakes: await StorageEngine.getAll('mistakes')
+      };
+      const checksum = await computeSha256(JSON.stringify(coreData));
+      const payload = {
+        app: 'TYPEFLOW',
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        checksum,
+        ...coreData
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `typeflow-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('ดาวน์โหลดไฟล์สำรองข้อมูลแล้ว (พร้อม SHA-256)');
+    });
+
+    document.getElementById('btnImportBackup').addEventListener('click', () => {
+      document.getElementById('backupFileInput').click();
+    });
+
+    document.getElementById('backupFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (!Array.isArray(data.decks)) throw new Error('ไฟล์สำรองไม่ถูกต้อง');
+        if (data.checksum) {
+          const expected = await computeSha256(JSON.stringify({
+            decks: data.decks,
+            records: data.records || [],
+            mistakes: data.mistakes || []
+          }));
+          if (expected && expected !== data.checksum) {
+            if (!confirm('ค่า Checksum ของไฟล์สำรองไม่ตรง (ไฟล์อาจถูกแก้ไข) ยังต้องการนำเข้าต่อหรือไม่?')) {
+              e.target.value = '';
+              return;
+            }
+          }
+        }
+        for (const d of data.decks) await StorageEngine.put('decks', d);
+        if (Array.isArray(data.records)) {
+          for (const r of data.records) await StorageEngine.put('records', r);
+        }
+        if (Array.isArray(data.mistakes)) {
+          for (const m of data.mistakes) await StorageEngine.put('mistakes', m);
+        }
+        await refreshData();
+        showToast(`กู้คืนข้อมูลสำเร็จ (${data.decks.length} ชุด)`);
+      } catch (err) {
+        alert('กู้คืนข้อมูลไม่สำเร็จ: ' + err.message);
+      }
+      e.target.value = '';
+    });
+
+    document.getElementById('btnOpenSettings').addEventListener('click', () => {
+      document.getElementById('geminiKeyInput').value = settings.geminiApiKey || '';
+      document.getElementById('optSoundSetting').checked = settings.sound;
+      document.getElementById('optMonoEn').checked = settings.monoEn;
+      document.getElementById('storageTestResult').textContent = '';
+      openModal('modalSettings');
+    });
+
+    document.getElementById('btnSaveSettings').addEventListener('click', () => {
+      settings.geminiApiKey = document.getElementById('geminiKeyInput').value.trim();
+      settings.sound = document.getElementById('optSoundSetting').checked;
+      settings.monoEn = document.getElementById('optMonoEn').checked;
+      saveSettings();
+      closeModal('modalSettings');
+      showToast('บันทึกการตั้งค่าเรียบร้อย');
+    });
+
+    document.getElementById('btnRunStorageTest').addEventListener('click', async () => {
+      const resEl = document.getElementById('storageTestResult');
+      resEl.textContent = 'กำลังทดสอบเขียน-อ่านข้อมูล...';
+      const r = await StorageEngine.selfTest();
+      if (r.idbOk || r.lsOk) {
+        resEl.style.color = 'var(--green)';
+        resEl.textContent = `✓ ผ่าน! IndexedDB: ${r.idbOk ? 'ปกติ' : 'ปิด'} • localStorage Mirror: ${r.lsOk ? 'ปกติ' : 'ปิด'} • Persistent: ${r.persisted ? 'เปิด' : 'มาตรฐาน'}`;
+      } else {
+        resEl.style.color = 'var(--red)';
+        resEl.textContent = '✗ เบราว์เซอร์บล็อกการบันทึกถาวร (ทำงานเฉพาะใน RAM — แนะนำอัปโหลดขึ้น GitHub Pages)';
+      }
+    });
+
+    document.getElementById('btnRestoreSamples').addEventListener('click', async () => {
+      for (const s of SAMPLE_DECKS) await StorageEngine.put('decks', s);
+      await refreshData();
+      closeModal('modalSettings');
+      showToast('กู้คืนชุดตัวอย่างภาษาอังกฤษแล้ว');
+    });
+
+    /* =========================================================================
+       14. EVENT LISTENERS & KEYBOARD SHORTCUTS
+       ========================================================================= */
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll('.modal-backdrop').forEach(bg => {
+      bg.addEventListener('click', (e) => {
+        if (e.target === bg) bg.classList.add('hidden');
+      });
+    });
+
+    document.getElementById('btnDismissEnvWarn').addEventListener('click', () => {
+      document.getElementById('envWarningBanner').classList.add('hidden');
+    });
+
+    document.getElementById('btnHome').addEventListener('click', () => { game = null; switchView('viewLobby'); });
+    document.getElementById('btnExitArena').addEventListener('click', () => { game = null; switchView('viewLobby'); });
+    document.getElementById('btnResultHome').addEventListener('click', () => { game = null; switchView('viewLobby'); });
+    document.getElementById('btnReplay').addEventListener('click', () => {
+      if (game) startGame(game.deck, game.mode, game.opts);
+    });
+    document.getElementById('btnOpenImport').addEventListener('click', () => openImportModal(null));
+    document.getElementById('btnOpenMistakes').addEventListener('click', openMistakesModal);
+    document.getElementById('deckSearch').addEventListener('input', renderDeckList);
+
+    document.getElementById('btnFontS').addEventListener('click', () => { applyFontSize('S'); saveSettings(); });
+    document.getElementById('btnFontM').addEventListener('click', () => { applyFontSize('M'); saveSettings(); });
+    document.getElementById('btnFontL').addEventListener('click', () => { applyFontSize('L'); saveSettings(); });
+    document.getElementById('btnToggleSound').addEventListener('click', () => {
+      settings.sound = !settings.sound;
+      saveSettings();
+    });
+
+    document.getElementById('btnPause').addEventListener('click', () => {
+      if (!game || !game.started || game.finishing) return;
+      const inp = document.getElementById('typingInput');
+      if (!game.paused) {
+        game.paused = true;
+        game.pauseStart = performance.now();
+        inp.disabled = true;
+        document.getElementById('btnPause').textContent = '▶ พิมพ์ต่อ';
+      } else {
+        game.totalPausedMs += performance.now() - game.pauseStart;
+        game.paused = false;
+        inp.disabled = false;
+        document.getElementById('btnPause').textContent = '⏸ พัก';
+        startTimerLoop();
+        inp.focus();
+      }
+    });
+
+    document.getElementById('btnSkip').addEventListener('click', () => {
+      if (game && !game.paused && !game.finishing) advanceStep(true);
+    });
+
+    document.getElementById('btnRestart').addEventListener('click', () => {
+      if (game) startGame(game.deck, game.mode, game.opts);
+    });
+
+    document.getElementById('btnRecallHint').addEventListener('click', () => {
+      if (!game || game.mode !== 'recall' || game.finishing) return;
+      game.recallRevealed = !game.recallRevealed;
+      renderCurrentStep(document.getElementById('typingInput').value);
+      document.getElementById('typingInput').focus();
+    });
+
+    document.getElementById('stageBox').addEventListener('click', () => {
+      const inp = document.getElementById('typingInput');
+      if (game && !game.paused && !game.finishing) inp.focus();
+    });
+
+    const typingInput = document.getElementById('typingInput');
+    typingInput.addEventListener('compositionstart', () => {
+      if (!game) return;
+      game.isComposing = true;
+      document.getElementById('imeNotice').style.display = 'inline';
+    });
+    typingInput.addEventListener('compositionend', () => {
+      if (!game) return;
+      game.isComposing = false;
+      document.getElementById('imeNotice').style.display = 'none';
+      handleTypingInput();
+    });
+    typingInput.addEventListener('input', handleTypingInput);
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('viewArena').classList.contains('hidden')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        if (game) startGame(game.deck, game.mode, game.opts);
+      } else if (e.key === 'Tab' && game && game.mode === 'recall' && !game.finishing) {
+        e.preventDefault();
+        game.recallRevealed = !game.recallRevealed;
+        renderCurrentStep(typingInput.value);
+      }
+    });
+
+    /* =========================================================================
+       15. BOOTSTRAP & STORAGE STATUS VERIFICATION
+       ========================================================================= */
+    function updateStorageBadge(mode, persisted) {
+      const el = document.getElementById('storageStatus');
+      const warnBox = document.getElementById('envWarningBanner');
+      const warnTxt = document.getElementById('envWarningText');
+
+      if (mode === 'idb+ls') {
+        el.className = 'storage-pill ok';
+        el.textContent = persisted
+          ? '💾 ความจำปกติ (IndexedDB + สำรอง localStorage • Persistent)'
+          : '💾 ความจำปกติ (IndexedDB + สำรอง localStorage)';
+      } else if (mode === 'idb') {
+        el.className = 'storage-pill ok';
+        el.textContent = '💾 ความจำปกติ (IndexedDB)';
+      } else if (mode === 'ls') {
+        el.className = 'storage-pill ok';
+        el.textContent = '💾 ความจำปกติ (localStorage สำรองอัตโนมัติ)';
+      } else {
+        el.className = 'storage-pill warn';
+        el.textContent = '⚠️ โหมดชั่วคราว (เบราว์เซอร์บล็อกการบันทึก)';
+        warnBox.classList.remove('hidden');
+        warnTxt.textContent = '⚠️ เบราว์เซอร์นี้บล็อกการบันทึกถาวร (เช่น เปิดจาก file:// หรือโหมดส่วนตัว) — กดปุ่ม "สำรองข้อมูล (JSON)" หรืออัปโหลดขึ้น GitHub Pages เพื่อเก็บสถิติถาวรครับ';
+      }
+
+      if (location.protocol === 'file:' && mode !== 'memory') {
+        warnBox.classList.remove('hidden');
+        warnTxt.textContent = '💡 คุณกำลังเปิดผ่านไฟล์ในเครื่อง (file://) — เล่นและบันทึกได้ แต่หากจะใช้บน iPad/มือถือ หรือแปลภาษา/อ่าน PDF ให้เสถียร 100% แนะนำอัปโหลดไฟล์นี้ขึ้น GitHub Pages ครับ';
+      }
+    }
+
+    async function init() {
+      loadSettings();
+      const mode = await StorageEngine.init();
+      updateStorageBadge(mode, StorageEngine.persisted);
+
+      const seeded = await StorageEngine.get('meta', 'seeded_en_v2');
+      if (!seeded) {
+        for (const d of SAMPLE_DECKS) await StorageEngine.put('decks', d);
+        await StorageEngine.put('meta', { key: 'seeded_en_v2', value: true });
+      }
+      await refreshData();
+    }
+
+    init().catch(err => {
+      console.error(err);
+      updateStorageBadge('memory', false);
+    });
+  })();
+  </script>
+</body>
+</html>
