@@ -1633,6 +1633,154 @@
        ========================================================================= */
     const SAMPLE_DECKS = [
       {
+        id: 'sample-en-vector-hash',
+        title: 'Vector-HaSH: Episodic & Associative Memory (paper.pdf)',
+        langTag: 'EN → TH',
+        createdAt: Date.now(),
+        lines: [
+          {
+            orig: 'Episodic and associative memory from spatial scaffolds in the hippocampus',
+            sub: 'ความจำเชิงเหตุการณ์และความจำเชิงเชื่อมโยงจากโครงสร้างเชิงพื้นที่ในฮิปโปแคมปัส',
+            reading: ''
+          },
+          {
+            orig: 'Hippocampal circuits in the brain enable two distinct cognitive functions: the construction of spatial maps for navigation, and the storage of sequential episodic memories.',
+            sub: 'วงจรฮิปโปแคมปัสในสมองทำหน้าที่สำคัญสองอย่างที่ต่างกัน คือการสร้างแผนที่เชิงพื้นที่สำหรับนำทาง และการเก็บความจำเชิงเหตุการณ์ที่เรียงตามลำดับเวลา',
+            reading: ''
+          },
+          {
+            orig: 'Although there have been advances in modelling spatial representations in the hippocampus, we lack good models of its role in episodic memory.',
+            sub: 'แม้ที่ผ่านมาจะมีความก้าวหน้าในการจำลองการแทนค่าเชิงพื้นที่ในฮิปโปแคมปัส แต่เรายังขาดโมเดลที่ดีพอจะอธิบายบทบาทของมันต่อความจำเชิงเหตุการณ์',
+            reading: ''
+          },
+          {
+            orig: 'Here we present a neocortical-entorhinal-hippocampal network model that implements a high-capacity general associative memory, spatial memory and episodic memory.',
+            sub: 'งานวิจัยนี้จึงเสนอโมเดลโครงข่ายนีโอคอร์เทกซ์-เอนโทไรนัล-ฮิปโปแคมปัส ที่รองรับทั้งความจำเชิงเชื่อมโยงความจุสูง ความจำเชิงพื้นที่ และความจำเชิงเหตุการณ์ได้ครบในระบบเดียว',
+            reading: ''
+          },
+          {
+            orig: 'By factoring content storage from the dynamics of generating error-correcting stable states, the circuit (which we call Vector-HaSH) avoids the memory cliff of prior memory models, and instead exhibits a graceful trade-off between number of stored items and recall detail.',
+            sub: 'ด้วยการแยกส่วนการเก็บเนื้อหาออกจากกลไกสร้างสถานะเสถียรที่แก้ความผิดพลาดได้ วงจร Vector-HaSH จึงไม่เกิดภาวะความจำล่มแบบโมเดลรุ่นก่อน แต่ค่อยๆ ลดรายละเอียดการระลึกได้อย่างนุ่มนวลเมื่อจำนวนข้อมูลเพิ่มขึ้น',
+            reading: ''
+          },
+          {
+            orig: 'A pre-structured internal scaffold based on grid cell states is essential for constructing even non-spatial episodic memory: it enables high-capacity sequence memorization by abstracting the chaining problem into one of learning low-dimensional transitions.',
+            sub: 'โครงสร้างพื้นฐานภายในที่สร้างจากสถานะของกริดเซลล์มีความจำเป็นแม้กับความจำเหตุการณ์ที่ไม่เกี่ยวกับพื้นที่ เพราะมันเปลี่ยนโจทย์การจำลำดับยาวๆ ให้กลายเป็นแค่การเรียนรู้การเปลี่ยนสถานะในมิติต่ำ',
+            reading: ''
+          },
+          {
+            orig: 'Vector-HaSH reproduces several hippocampal experiments on spatial mapping and context-based representations, and provides a circuit model of the memory palaces used by memory athletes.',
+            sub: 'Vector-HaSH สามารถจำลองผลการทดลองด้านแผนที่เชิงพื้นที่และการแทนค่าตามบริบทได้หลายชิ้น รวมถึงอธิบายกลไกระดับวงจรของเทคนิควังแห่งความจำที่นักกีฬาความจำใช้กันด้วย',
+            reading: ''
+          },
+          {
+            orig: 'Thus, this work provides a unified understanding of the spatial mapping and associative and episodic memory roles of the hippocampus.',
+            sub: 'งานนี้จึงเชื่อมโยงความเข้าใจเรื่องแผนที่เชิงพื้นที่ ความจำเชิงเชื่อมโยง และความจำเชิงเหตุการณ์ของฮิปโปแคมปัสเข้าด้วยกันเป็นภาพเดียว',
+            reading: ''
+          },
+          {
+            orig: 'As we navigate through life, the hippocampus weaves threads of experience into a fabric of memory cross-linked by context.',
+            sub: 'เมื่อเราใช้ชีวิตผ่านเรื่องราวต่างๆ ฮิปโปแคมปัสจะถักทอเส้นใยประสบการณ์ให้กลายเป็นผืนความทรงจำที่เชื่อมโยงถึงกันด้วยบริบท',
+            reading: ''
+          },
+          {
+            orig: "Thus, we can revisit scenes and events from only a few cues, as with Proust's famous madeleine.",
+            sub: 'เราจึงสามารถย้อนนึกถึงฉากและเหตุการณ์ในอดีตได้จากเบาะแสเพียงเล็กน้อย เหมือนเรื่องขนมมาเดอลีนอันโด่งดังของพรูสต์',
+            reading: ''
+          },
+          {
+            orig: 'Such memories enable inferences in the present and planning for the future.',
+            sub: 'ความทรงจำเหล่านี้ช่วยให้เราอนุมานสถานการณ์ในปัจจุบันและวางแผนสำหรับอนาคตได้',
+            reading: ''
+          },
+          {
+            orig: 'The hippocampal complex is responsible for this functionality, but it is unclear exactly how the architecture and representations of the hippocampus and adjoining cortical regions enable it.',
+            sub: 'กลุ่มโครงสร้างฮิปโปแคมปัสคือตัวหลักที่ทำหน้าที่นี้ แต่เรายังไม่เข้าใจแน่ชัดว่าสถาปัตยกรรมและการแทนข้อมูลของมันกับคอร์เทกซ์ข้างเคียงทำงานร่วมกันอย่างไร',
+            reading: ''
+          },
+          {
+            orig: 'Substructures of the hippocampal complex have been studied extensively, and experimental findings combined with modelling have led to marked progress in understanding local circuit mechanisms.',
+            sub: 'โครงสร้างย่อยของฮิปโปแคมปัสถูกศึกษามาอย่างกว้างขวาง และการผสานผลทดลองเข้ากับแบบจำลองก็ทำให้เราเข้าใจกลไกวงจรเฉพาะจุดก้าวหน้าไปมาก',
+            reading: ''
+          },
+          {
+            orig: 'These works put us in an excellent position to build our understanding of how the combined system subserves memory storage and recall.',
+            sub: 'องค์ความรู้เหล่านี้ทำให้เราพร้อมที่จะต่อยอดความเข้าใจว่าระบบทั้งหมดทำงานร่วมกันเพื่อเก็บและดึงความจำกลับมาได้อย่างไร',
+            reading: ''
+          },
+          {
+            orig: 'A central question involves the dual role of this structure.',
+            sub: 'คำถามสำคัญที่สุดข้อหนึ่งคือบทบาทควบคู่ทั้งสองด้านของโครงสร้างนี้',
+            reading: ''
+          },
+          {
+            orig: 'The ability to form episodic memories, our catalogue of autobiographical experiences, is compromised by damage to the hippocampal complex.',
+            sub: 'ความสามารถในการสร้างความจำเหตุการณ์ ซึ่งเป็นคลังบันทึกเรื่องราวชีวิตของเรา จะเสียหายทันทีหากฮิปโปแคมปัสได้รับบาดเจ็บ',
+            reading: ''
+          },
+          {
+            orig: 'Spatial memory - remembering the layout of our physical environment and our updated position within it as we move about - also centrally involves the hippocampus.',
+            sub: 'ความจำเชิงพื้นที่ หรือการจำผังสภาพแวดล้อมรอบตัวและตำแหน่งที่เปลี่ยนไปขณะเคลื่อนไหว ก็มีฮิปโปแคมปัสเป็นศูนย์กลางเช่นกัน',
+            reading: ''
+          },
+          {
+            orig: 'Place cells fire at specific locations and environments, and entorhinal grid cells represent spatial displacements in the form of triangular grid firing patterns that repeat across environments.',
+            sub: 'เพลสเซลล์จะส่งสัญญาณเมื่ออยู่ในตำแหน่งเฉพาะ ส่วนกริดเซลล์ในเอนโทไรนัลคอร์เทกซ์จะแทนระยะการเคลื่อนที่เป็นลวดลายตารางสามเหลี่ยมที่ซ้ำกันในทุกสภาพแวดล้อม',
+            reading: ''
+          },
+          {
+            orig: 'It remains unknown why these two forms of memory are co-localized.',
+            sub: 'แต่เรายังไม่รู้แน่ชัดว่าทำไมความจำทั้งสองแบบถึงมาอยู่ในพื้นที่สมองเดียวกัน',
+            reading: ''
+          },
+          {
+            orig: 'One hypothesis is that the circuit prioritizes spatial memory, such as where certain foods and dangers were found.',
+            sub: 'สมมติฐานแรกมองว่าวงจรนี้ให้ความสำคัญกับความจำเชิงพื้นที่เป็นหลัก เช่น การจำว่าอาหารหรืออันตรายอยู่ที่ไหน',
+            reading: ''
+          },
+          {
+            orig: 'In this view, episodic memory is an augmentation of the spatial memory system and representations are optimal for spatial, not episodic, memory.',
+            sub: 'ในมุมมองนี้ ความจำเหตุการณ์เป็นเพียงส่วนเสริมของระบบพื้นที่ และการแทนข้อมูลถูกออกแบบมาเพื่อพื้นที่มากกว่าเหตุการณ์',
+            reading: ''
+          },
+          {
+            orig: 'The second hypothesis is that the circuit is optimal for episodic memory, with spatial coordinates represented primarily as a stable and useful index for episodic memory.',
+            sub: 'สมมติฐานที่สองมองว่าวงจรนี้เหมาะกับความจำเหตุการณ์เป็นหลัก โดยใช้พิกัดเชิงพื้นที่เป็นเพียงดัชนีอ้างอิงที่เสถียรและใช้งานง่าย',
+            reading: ''
+          },
+          {
+            orig: 'The third hypothesis is that the circuit does not simply store spatial and episodic information side by side or with one in the service of the other, but that its highly structured architectures, representations and dynamics are equally optimal for both functions, even when the memory in question does not involve space.',
+            sub: 'สมมติฐานที่สามมองว่าวงจรนี้ไม่ได้แค่เก็บข้อมูลสองแบบคู่กันหรือให้อันหนึ่งรับใช้อีกอัน แต่สถาปัตยกรรมและพลวัตที่มีโครงสร้างสูงของมันเหมาะสมเท่าเทียมกันสำหรับทั้งสองหน้าที่ แม้ความจำนั้นจะไม่เกี่ยวกับพื้นที่เลยก็ตาม',
+            reading: ''
+          },
+          {
+            orig: 'Thus, the low-dimensional states in the circuit that are interpreted as spatial may serve as equally critical scaffolds for linking together potentially entirely non-spatial elements of an episodic memory.',
+            sub: 'ดังนั้น สถานะมิติต่ำในวงจรที่เรามองว่าเป็นพิกัดพื้นที่ อาจทำหน้าที่เป็นโครงนั่งร้านสำคัญในการร้อยเรียงองค์ประกอบที่ไม่เกี่ยวกับพื้นที่ของความจำเหตุการณ์เข้าด้วยกัน',
+            reading: ''
+          },
+          {
+            orig: 'We propose a neocortical-entorhinal-hippocampal memory model based on properties of the biological circuit.',
+            sub: 'เราจึงเสนอโมเดลความจำนีโอคอร์เทกซ์-เอนโทไรนัล-ฮิปโปแคมปัส ที่อ้างอิงคุณสมบัติจากวงจรชีวภาพจริง',
+            reading: ''
+          },
+          {
+            orig: 'It excels at item memory, spatial memory and sequential episodic memory with content-addressable recall, avoiding the full erasure (memory cliff) of existing neural memory models when adding inputs beyond a fixed low capacity (Fig. 1a).',
+            sub: 'โมเดลนี้ทำได้ดีทั้งความจำสิ่งของ ความจำเชิงพื้นที่ และความจำเหตุการณ์แบบลำดับที่เรียกคืนจากเนื้อหาได้ โดยไม่เกิดการล่มทั้งระบบเมื่อป้อนข้อมูลเกินขีดจำกัดเหมือนโมเดลเดิม (ภาพ 1a)',
+            reading: ''
+          },
+          {
+            orig: 'Critically, the memory model separates dynamical fixed point generation (for pattern completion and error correction) from content encoding, with the former exploiting the structure of grid cell states, and converts the problem of sequence memory into a simple process of low-dimensional transitions on the grid states.',
+            sub: 'จุดสำคัญคือโมเดลนี้แยกการสร้างจุดเสถียรเชิงพลวัตเพื่อเติมรูปแบบและแก้ความผิดพลาดออกจากการเข้ารหัสเนื้อหา โดยอาศัยโครงสร้างกริดเซลล์ และแปลงโจทย์ความจำลำดับให้เป็นการเปลี่ยนสถานะมิติต่ำบนตารางกริด',
+            reading: ''
+          },
+          {
+            orig: 'Grid cells are thus equally essential for non-spatial memory, supporting the third hypothesis.',
+            sub: 'กริดเซลล์จึงสำคัญต่อความจำที่ไม่เกี่ยวกับพื้นที่ไม่แพ้กัน ซึ่งช่วยยืนยันสมมติฐานที่สาม',
+            reading: ''
+          }
+        ]
+      },
+      {
         id: 'sample-en-die-for-you',
         title: 'Die For You — The Weeknd (Chorus)',
         langTag: 'EN → TH',
@@ -1825,7 +1973,6 @@
       try {
         pdf = await pdfjsLib.getDocument({ data: buffer.slice(0) }).promise;
       } catch (_) {
-        // Fallback without Web Worker (works even under strict file:// security)
         pdf = await pdfjsLib.getDocument({ data: buffer.slice(0), disableWorker: true }).promise;
       }
 
@@ -1838,124 +1985,231 @@
         const pageH = viewport.height;
         const content = await page.getTextContent();
 
+        // CRITICAL: Keep explicit space items (str.length > 0, NOT str.trim().length > 0!)
+        // Many academic PDFs (like Nature) emit spaces as separate { str: ' ' } items!
         const rawItems = content.items
-          .filter(it => it.str && it.str.trim().length > 0)
+          .filter(it => typeof it.str === 'string' && it.str.length > 0)
           .map(it => {
             const x = it.transform[4];
             const y = it.transform[5];
             const fs = Math.hypot(it.transform[0], it.transform[1]) || 10;
-            const w = it.width || (it.str.length * fs * 0.45);
-            return { str: it.str, x, y, w, fs };
+            const isSpace = it.str.trim().length === 0;
+            const w = (typeof it.width === 'number' && it.width > 0)
+              ? it.width
+              : (isSpace ? fs * 0.25 : it.str.length * fs * 0.45);
+            return { str: it.str, x, y, w, fs, isSpace };
           });
 
-        if (!rawItems.length) continue;
+        const nonWs = rawItems.filter(it => !it.isSpace);
+        if (!nonWs.length) continue;
 
-        const sizes = rawItems.map(i => i.fs).sort((a, b) => a - b);
+        const sizes = nonWs.map(i => i.fs).sort((a, b) => a - b);
         const bodyFs = sizes[Math.floor(sizes.length * 0.5)] || 10;
 
-        const items = rawItems.filter(it => {
+        // Tag superscripts as invisible "bridges" instead of deleting them, so removing citation numbers
+        // never creates an artificial horizontal gap that splits a line into two fake columns.
+        const tagged = [];
+        for (const it of rawItems) {
           const s = it.str.trim();
-          if ((it.y < pageH * 0.055 || it.y > pageH * 0.955) && s.length < 60) {
-            if (/^(page\s*\d+|\d+|nature|www\.|https?:)/i.test(s) || s.length < 25) return false;
+          if (!it.isSpace && (it.y < pageH * 0.055 || it.y > pageH * 0.965) && s.length < 65) {
+            if (/^(page\s*\d+|\d+|nature|www\.|https?:|\|)$/i.test(s) || s.length < 25) continue;
           }
-          if (it.fs < bodyFs * 0.78 && /^[\d,\-\u2013\u2014.\s¹²³⁴⁵⁶⁷⁸⁹⁰†‡*]+$/.test(s)) {
+          if (!it.isSpace && it.y < pageH * 0.11 && it.fs < bodyFs * 0.82) continue;
+          if (!it.isSpace && it.fs < bodyFs * 0.78 && /^[\d,\-\u2013\u2014.\s¹²³⁴⁵⁶⁷⁸⁹⁰†‡*✉]+$/.test(s)) {
+            tagged.push({ ...it, str: '', isBridge: true });
+            continue;
+          }
+          if (s === '✉') {
+            tagged.push({ ...it, str: '', isBridge: true });
+            continue;
+          }
+          tagged.push({ ...it, isBridge: false });
+        }
+
+        const midX = pageW * 0.5;
+        tagged.sort((a, b) => b.y - a.y || a.x - b.x);
+
+        // Group into visual Y-lines
+        const yLines = [];
+        for (const it of tagged) {
+          const tol = Math.max(2.5, Math.min(it.fs, bodyFs) * 0.45);
+          let found = null;
+          for (const ln of yLines) {
+            if (Math.abs(ln.y - it.y) <= Math.max(tol, ln.fs * 0.35)) {
+              found = ln;
+              break;
+            }
+          }
+          if (!found) {
+            found = { y: it.y, fs: it.fs, items: [] };
+            yLines.push(found);
+          }
+          found.items.push(it);
+          if (!it.isBridge && !it.isSpace && it.fs > found.fs) found.fs = it.fs;
+        }
+        yLines.sort((a, b) => b.y - a.y);
+
+        // Split each Y-line into horizontal segments across genuine column gutters (1.12x font size, min 8pt)
+        const segments = [];
+        for (const ln of yLines) {
+          ln.items.sort((a, b) => a.x - b.x);
+          const segs = [];
+          let cur = null;
+
+          for (const it of ln.items) {
+            if (it.isBridge) {
+              if (cur && (it.x - cur.x1) < Math.max(8.0, cur.fs * 1.1)) {
+                cur.x1 = Math.max(cur.x1, it.x + it.w);
+              }
+              continue;
+            }
+            if (it.isSpace) {
+              if (cur && (it.x - cur.x1) < Math.max(8.0, Math.min(it.fs, cur.fs) * 1.12)) {
+                cur.items.push(it);
+              }
+              continue;
+            }
+            if (!cur) {
+              cur = { y: ln.y, x0: it.x, x1: it.x + it.w, fs: it.fs, items: [it] };
+              segs.push(cur);
+            } else {
+              const gap = it.x - cur.x1;
+              const gutter = Math.max(8.0, Math.min(it.fs, cur.fs) * 1.12);
+              if (gap > gutter) {
+                cur = { y: ln.y, x0: it.x, x1: it.x + it.w, fs: it.fs, items: [it] };
+                segs.push(cur);
+              } else {
+                cur.items.push(it);
+                cur.x1 = Math.max(cur.x1, it.x + it.w);
+                cur.fs = Math.max(cur.fs, it.fs);
+              }
+            }
+          }
+
+          for (const sg of segs) {
+            sg.items.sort((a, b) => a.x - b.x);
+            let text = '';
+            let prevNonWs = null;
+            let hadExplicitSpace = false;
+
+            for (const it of sg.items) {
+              if (it.isSpace) {
+                hadExplicitSpace = true;
+                continue;
+              }
+              if (prevNonWs) {
+                const gapX = it.x - (prevNonWs.x + prevNonWs.w);
+                const minFs = Math.min(it.fs, prevNonWs.fs);
+                // Space is inserted if PDF emitted an explicit space item OR geometric gap > 6.5% of font size
+                const needSpace = hadExplicitSpace || (gapX > minFs * 0.065);
+                if (needSpace && !text.endsWith(' ') && !it.str.startsWith(' ')) {
+                  text += ' ';
+                }
+              }
+              text += it.str;
+              prevNonWs = it;
+              hadExplicitSpace = false;
+            }
+
+            text = text
+              .replace(/[¹²³⁴⁵⁶⁷⁸⁹⁰✉]+/g, '')
+              .replace(/\s+([.,;:!?])/g, '$1')
+              .replace(/\(\s+/g, '(')
+              .replace(/\s+\)/g, ')')
+              .replace(/\s{2,}/g, ' ')
+              .trim();
+            if (!text) continue;
+            sg.text = text;
+            segments.push(sg);
+          }
+        }
+
+        // Filter out non-content sidebar/header metadata (DOI, Received/Accepted dates, "Article", Check for updates)
+        const contentSegs = segments.filter(sg => {
+          const t = sg.text;
+          if (/^(https?:\/\/doi\.org|doi:|Received:|Accepted:|Published\s+online:|Check\s+for\s+updates|Article$)/i.test(t)) {
+            return false;
+          }
+          if (sg.x1 < pageW * 0.34 && sg.fs <= bodyFs * 0.92 && t.length < 45 && /(doi|Received|Accepted|Published|updates)/i.test(t)) {
             return false;
           }
           return true;
         });
 
-        const midX = pageW * 0.5;
-        let leftCount = 0, rightCount = 0, spanCount = 0;
-        for (const it of items) {
-          const rightEdge = it.x + it.w;
-          if (rightEdge < midX + 8) leftCount++;
-          else if (it.x > midX - 8) rightCount++;
-          else spanCount++;
+        // Detect genuine 2-column body rows (left col starts left of 30% width, right col starts near midX)
+        const leftSegs = contentSegs.filter(sg => sg.x0 < pageW * 0.30 && sg.x1 <= midX + 12);
+        const rightSegs = contentSegs.filter(sg => sg.x0 >= midX - 12);
+        const pairedYs = leftSegs
+          .filter(lsg => rightSegs.some(rsg => Math.abs(rsg.y - lsg.y) < bodyFs * 1.5))
+          .map(lsg => lsg.y);
+        const hasTwoCol = pairedYs.length >= 4;
+
+        let orderedBlocks;
+        if (hasTwoCol) {
+          const splitY = Math.max(...pairedYs) + bodyFs * 0.8;
+          const topBand = contentSegs.filter(sg => sg.y > splitY).sort((a, b) => b.y - a.y || a.x0 - b.x0);
+          const colBand = contentSegs.filter(sg => sg.y <= splitY);
+          const colLeft = colBand.filter(sg => (sg.x0 + sg.x1) * 0.5 < midX).sort((a, b) => b.y - a.y);
+          const colRight = colBand.filter(sg => (sg.x0 + sg.x1) * 0.5 >= midX).sort((a, b) => b.y - a.y);
+          orderedBlocks = [topBand, colLeft, colRight];
+        } else {
+          orderedBlocks = [contentSegs.sort((a, b) => b.y - a.y || a.x0 - b.x0)];
         }
-        const isTwoCol = leftCount > 15 && rightCount > 15 && (leftCount + rightCount) > spanCount * 2.5;
 
-        const buildColumnParagraphs = (colItems) => {
-          if (!colItems.length) return '';
-          colItems.sort((a, b) => b.y - a.y || a.x - b.x);
-          const lines = [];
-          for (const it of colItems) {
-            let line = lines.find(l => Math.abs(l.y - it.y) <= Math.max(3, bodyFs * 0.45));
-            if (!line) {
-              line = { y: it.y, fs: it.fs, items: [] };
-              lines.push(line);
-            }
-            line.items.push(it);
-          }
-          lines.sort((a, b) => b.y - a.y);
-
+        const joinBlockToParas = (segs) => {
+          if (!segs.length) return '';
           const gaps = [];
-          for (let i = 1; i < lines.length; i++) {
-            const g = lines[i - 1].y - lines[i].y;
-            if (g > 2 && g < bodyFs * 3.5) gaps.push(g);
+          for (let i = 1; i < segs.length; i++) {
+            const g = segs[i - 1].y - segs[i].y;
+            if (g > 2 && g < bodyFs * 3.0 && Math.abs(segs[i - 1].fs - segs[i].fs) < 1.5) gaps.push(g);
           }
           gaps.sort((a, b) => a - b);
-          const medGap = gaps.length ? gaps[Math.floor(gaps.length * 0.5)] : bodyFs * 1.3;
+          const medGap = gaps.length ? gaps[Math.floor(gaps.length * 0.5)] : bodyFs * 1.35;
+          const minX0 = Math.min(...segs.map(s => s.x0));
 
-          const paragraphs = [];
-          let currentPara = '';
-
-          for (let i = 0; i < lines.length; i++) {
-            const ln = lines[i];
-            ln.items.sort((a, b) => a.x - b.x);
-
-            let text = '';
-            for (let j = 0; j < ln.items.length; j++) {
-              const cur = ln.items[j];
-              if (j > 0) {
-                const prev = ln.items[j - 1];
-                const gapX = cur.x - (prev.x + prev.w);
-                if (gapX > cur.fs * 0.16 && !text.endsWith(' ') && !cur.str.startsWith(' ')) {
-                  text += ' ';
-                }
-              }
-              text += cur.str;
+          const paras = [];
+          let curPara = '';
+          for (let i = 0; i < segs.length; i++) {
+            const sg = segs[i];
+            if (i === 0) {
+              curPara = sg.text;
+              continue;
             }
-            text = text.replace(/[¹²³⁴⁵⁶⁷⁸⁹⁰]+/g, '').trim();
-            if (!text) continue;
+            const prev = segs[i - 1];
+            const prevGap = prev.y - sg.y;
+            const fsChanged = Math.abs(prev.fs - sg.fs) > Math.max(1.8, Math.min(prev.fs, sg.fs) * 0.22);
+            const paraThresh = Math.max(medGap * 1.48, Math.max(prev.fs, sg.fs) * 1.55);
+            const isIndented = (sg.x0 - minX0) > sg.fs * 0.7 && (prev.x0 - minX0) < sg.fs * 0.5 && /[.!?"’)]$/.test(prev.text);
+            const isNewPara = fsChanged || prevGap > paraThresh || isIndented;
 
-            const prevGap = i > 0 ? (lines[i - 1].y - ln.y) : 0;
-            const isNewPara = i === 0 || prevGap > medGap * 1.48;
-
-            if (isNewPara && currentPara) {
-              paragraphs.push(currentPara.trim());
-              currentPara = text;
-            } else if (!currentPara) {
-              currentPara = text;
+            if (isNewPara && curPara) {
+              paras.push(curPara.trim());
+              curPara = sg.text;
+            } else if (/[a-zA-Z]-$/.test(curPara) && /^[a-z]/.test(sg.text)) {
+              curPara = curPara.slice(0, -1) + sg.text;
             } else {
-              if (/[a-zA-Z]-$/.test(currentPara) && /^[a-z]/.test(text)) {
-                currentPara = currentPara.slice(0, -1) + text;
-              } else {
-                currentPara += ' ' + text;
-              }
+              curPara += ' ' + sg.text;
             }
           }
-          if (currentPara) paragraphs.push(currentPara.trim());
-          return paragraphs.join('\n\n');
+          if (curPara) paras.push(curPara.trim());
+          return paras.map(pt => pt.replace(/\s+([.,;:!?])/g, '$1')).join('\n\n');
         };
 
-        if (isTwoCol) {
-          const topSpanItems = items.filter(it => it.x < midX - 15 && (it.x + it.w) > midX + 15);
-          const lowestTopSpanY = topSpanItems.length ? Math.min(...topSpanItems.map(i => i.y)) : pageH + 10;
-
-          const topItems = items.filter(it => it.y >= lowestTopSpanY - 2);
-          const bodyItems = items.filter(it => it.y < lowestTopSpanY - 2);
-          const leftItems = bodyItems.filter(it => (it.x + it.w * 0.5) < midX);
-          const rightItems = bodyItems.filter(it => (it.x + it.w * 0.5) >= midX);
-
-          const parts = [
-            buildColumnParagraphs(topItems),
-            buildColumnParagraphs(leftItems),
-            buildColumnParagraphs(rightItems)
-          ].filter(Boolean);
-          pagesText.push(parts.join('\n\n'));
-        } else {
-          pagesText.push(buildColumnParagraphs(items));
+        const outParts = orderedBlocks.map(joinBlockToParas).filter(Boolean);
+        // Rejoin a sentence split across bottom of Left Column -> top of Right Column
+        const mergedParts = [];
+        for (const part of outParts) {
+          if (mergedParts.length && !/[.!?:")']$/.test(mergedParts[mergedParts.length - 1].trim()) && /^[a-z]/.test(part)) {
+            if (/[a-zA-Z]-$/.test(mergedParts[mergedParts.length - 1])) {
+              mergedParts[mergedParts.length - 1] = mergedParts[mergedParts.length - 1].slice(0, -1) + part;
+            } else {
+              mergedParts[mergedParts.length - 1] = mergedParts[mergedParts.length - 1] + ' ' + part;
+            }
+          } else {
+            mergedParts.push(part);
+          }
         }
+        pagesText.push(mergedParts.join('\n\n'));
       }
 
       return pagesText.join('\n\n');
@@ -2596,13 +2850,13 @@ ${JSON.stringify(chunk)}`;
       document.getElementById('ghostLane').classList.toggle('hidden', !showGhost);
       if (showGhost) {
         document.getElementById('ghostFill').style.width = '0%';
-        document.getElementById('ghostCar').style.left = '0%';
+        document.getElementById('ghostCar').style.left = '10px';
         document.getElementById('ghostDelta').textContent = `PB ${(existingPB.bestTimeMs / 1000).toFixed(2)}s`;
         document.getElementById('ghostDelta').style.color = 'var(--text-secondary)';
       }
 
       document.getElementById('youFill').style.width = '0%';
-      document.getElementById('youCar').style.left = '0%';
+      document.getElementById('youCar').style.left = '10px';
       document.getElementById('youPct').textContent = '0%';
       document.getElementById('statTimer').textContent = '0.00s';
       document.getElementById('statSpeed').textContent = '0 CPM';
@@ -2646,15 +2900,16 @@ ${JSON.stringify(chunk)}`;
         const cpm = minutes > 0.004 ? Math.round(doneUnits / minutes) : 0;
         document.getElementById('statSpeed').textContent = `${cpm} CPM`;
 
-        const pct = Math.min(100, Math.round((doneUnits / Math.max(1, game.totalTargetUnits)) * 100));
-        document.getElementById('youFill').style.width = pct + '%';
-        document.getElementById('youCar').style.left = pct + '%';
-        document.getElementById('youPct').textContent = pct + '%';
+        const rawPct = Math.min(100, (doneUnits / Math.max(1, game.totalTargetUnits)) * 100);
+        const pctLabel = rawPct > 0 && rawPct < 10 ? rawPct.toFixed(1) + '%' : Math.round(rawPct) + '%';
+        document.getElementById('youFill').style.width = rawPct.toFixed(2) + '%';
+        document.getElementById('youCar').style.left = `calc(10px + (100% - 20px) * ${(rawPct / 100).toFixed(4)})`;
+        document.getElementById('youPct').textContent = pctLabel;
 
         if (game.opts.ghost && game.existingPB && game.existingPB.bestTimeMs > 0) {
           const ghostPct = Math.min(100, (ms / game.existingPB.bestTimeMs) * 100);
-          document.getElementById('ghostFill').style.width = ghostPct + '%';
-          document.getElementById('ghostCar').style.left = ghostPct + '%';
+          document.getElementById('ghostFill').style.width = ghostPct.toFixed(2) + '%';
+          document.getElementById('ghostCar').style.left = `calc(10px + (100% - 20px) * ${(ghostPct / 100).toFixed(4)})`;
 
           const expectedMsAtProgress = (doneUnits / Math.max(1, game.totalTargetUnits)) * game.existingPB.bestTimeMs;
           const diffSec = (ms - expectedMsAtProgress) / 1000;
@@ -2893,6 +3148,8 @@ ${JSON.stringify(chunk)}`;
       game._prevValLen = 0;
       game.lastWrongClusterIdx = -1;
       game.recallRevealed = false;
+      game.isComposing = false;
+      document.getElementById('imeNotice').style.display = 'none';
 
       const inp = document.getElementById('typingInput');
       inp.value = '';
@@ -3617,6 +3874,14 @@ ${JSON.stringify(chunk)}`;
       if (!seeded) {
         for (const d of SAMPLE_DECKS) await StorageEngine.put('decks', d);
         await StorageEngine.put('meta', { key: 'seeded_en_v2', value: true });
+        await StorageEngine.put('meta', { key: 'seeded_paper_v3', value: true });
+      } else {
+        const seededPaper = await StorageEngine.get('meta', 'seeded_paper_v3');
+        if (!seededPaper) {
+          const paperDeck = SAMPLE_DECKS.find(d => d.id === 'sample-en-vector-hash');
+          if (paperDeck) await StorageEngine.put('decks', paperDeck);
+          await StorageEngine.put('meta', { key: 'seeded_paper_v3', value: true });
+        }
       }
       await refreshData();
     }
