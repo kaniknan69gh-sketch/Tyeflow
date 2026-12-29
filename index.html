@@ -33,7 +33,7 @@
       --amber-dim: rgba(251, 191, 36, 0.14);
       --font-sans: 'Sarabun', -apple-system, BlinkMacSystemFont, 'Sukhumvit Set', 'Thonburi', 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --typing-size: 30px;
+      --typing-size: 25px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -326,78 +326,135 @@
     .storage-pill.ok { border-color: rgba(52, 211, 153, 0.35); color: var(--green); }
     .storage-pill.warn { border-color: rgba(251, 191, 36, 0.45); color: var(--amber); }
 
-    /* Arena View */
+    /* Arena View — Hard-Locked VisualViewport Layout (iPad Chrome/Safari CANNOT scroll away!) */
+    html.arena-lock,
+    body.arena-lock {
+      overflow: hidden !important;
+      height: 100% !important;
+      width: 100% !important;
+      position: fixed !important;
+      inset: 0 !important;
+      overscroll-behavior: none !important;
+    }
+    body.arena-mode .topbar,
+    body.arena-mode #envWarningBanner {
+      display: none !important;
+    }
+    body.arena-mode .app-shell {
+      padding: 0 !important;
+      max-width: none !important;
+      height: 100%;
+    }
+    #viewArena {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100dvh;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: max(8px, env(safe-area-inset-top)) 14px max(10px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-main);
+      overflow: hidden;
+      z-index: 20;
+    }
+
     .arena-topbar {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
+      gap: 8px;
+      flex-wrap: nowrap;
+      min-height: 36px;
     }
     .arena-meta {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 7px;
       min-width: 0;
+      flex: 1;
     }
     .arena-title {
       font-weight: 700;
-      font-size: 16px;
+      font-size: 14.5px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 340px;
     }
     .mode-pill {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 3px 10px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--cyan-dim);
       color: var(--cyan);
       border: 1px solid rgba(56, 189, 248, 0.3);
+      flex-shrink: 0;
+    }
+    .ver-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--green-dim);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      flex-shrink: 0;
     }
     .arena-controls {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .btn.active-size {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: var(--cyan-dim);
     }
 
-    /* Race Track (TypeRacer Style) */
+    /* Ultra-Compact Single-Card Race Track + Live Stats */
     .race-card {
+      flex-shrink: 0;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
-      margin-bottom: 14px;
+      border-radius: 11px;
+      padding: 7px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 6px;
     }
     .stat-box {
       background: var(--bg-main);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      text-align: center;
+      border-radius: 8px;
+      padding: 3px 8px;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 6px;
     }
     .stat-label {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
     }
     .stat-val {
       font-family: var(--font-mono);
-      font-size: 20px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--text-primary);
-      margin-top: 2px;
     }
     .stat-val.green { color: var(--green); }
     .stat-val.red { color: var(--red); }
@@ -406,23 +463,23 @@
     .track-lanes {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 5px;
     }
     .lane {
       display: grid;
-      grid-template-columns: 74px 1fr 74px;
+      grid-template-columns: 56px 1fr 56px;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     .lane-label {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-secondary);
       font-weight: 600;
     }
     .lane-bar {
       position: relative;
-      height: 12px;
+      height: 8px;
       background: #0d111a;
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -441,9 +498,9 @@
     .lane-car {
       position: absolute;
       top: 50%;
-      left: 0%;
+      left: 10px;
       transform: translate(-50%, -55%) scaleX(-1);
-      font-size: 18px;
+      font-size: 15px;
       line-height: 1;
       transition: left 0.14s ease-out;
       pointer-events: none;
@@ -456,48 +513,66 @@
     }
     .lane-delta {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       text-align: right;
     }
 
-    /* Main Typing Box (Black IDE Stage) */
+    /* Main Typing Box (Flexible Black IDE Karaoke Stage — Always Centered & Visible!) */
     .stage-box {
+      flex: 1 1 auto;
+      min-height: 0;
       background: #05070b;
       border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 24px 24px 22px;
-      margin-bottom: 14px;
-      min-height: 225px;
+      border-radius: 14px;
+      padding: 12px 18px 10px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 6px;
       position: relative;
+      overflow: hidden;
     }
     .stage-prev, .stage-next {
-      font-size: 15px;
+      flex-shrink: 0;
+      font-size: 12.5px;
       color: #475569;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      min-height: 22px;
+      min-height: 18px;
       user-select: none;
     }
     .stage-phase-row {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
+    .phase-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .visual-line-counter {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 1px 8px;
+      border-radius: 6px;
+    }
+    .visual-line-counter:empty { display: none; }
     .phase-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 7px;
       letter-spacing: 0.3px;
     }
@@ -513,24 +588,52 @@
     }
     .reading-hint {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--cyan);
       opacity: 0.9;
     }
 
-    /* Per-Character Layered Typing Renderer */
+    /* Fixed-Window Karaoke Viewport: Smoothly glides lines UPWARD & dims upcoming lines */
+    .typing-viewport {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 64px;
+    }
+    .typing-viewport.has-more-below::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 30px;
+      background: linear-gradient(to bottom, rgba(5, 7, 11, 0), rgba(5, 7, 11, 0.92));
+      pointer-events: none;
+    }
     .typing-line {
+      position: relative;
       font-family: var(--font-sans);
       font-size: var(--typing-size);
       font-weight: 500;
-      line-height: 1.85;
-      letter-spacing: 0.015em;
-      word-break: break-word;
+      line-height: 1.78;
+      letter-spacing: 0.012em;
+      word-break: normal;
+      overflow-wrap: break-word;
       user-select: none;
-      padding: 4px 2px;
+      padding: 2px 2px 10px;
+      transform: translateY(0px);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
     .typing-line.code-font {
       font-family: var(--font-mono), var(--font-sans);
+    }
+
+    /* Word wrapper prevents mid-word splits (never "t / he" or "ins / tead") */
+    .wd {
+      display: inline-block;
+      white-space: nowrap;
     }
 
     .cl {
@@ -539,15 +642,22 @@
       white-space: pre;
       border-radius: 4px;
       vertical-align: baseline;
+      transition: opacity 0.2s ease;
     }
     .cl-base { color: #f8fafc; }
     .cl.done .cl-base { color: var(--green); }
-    .cl.wrong { background: var(--red-dim); }
+    .cl.wrong { background: var(--red-dim); opacity: 1 !important; }
     .cl.wrong .cl-base { color: var(--red); }
     .cl.wrong.is-space {
       background: rgba(248, 113, 113, 0.38);
       min-width: 0.42em;
     }
+    /* Karaoke Visual-Line Focus & Dimming */
+    .cl.row-past { opacity: 0.42; }
+    .cl.row-active { opacity: 1; }
+    .cl.row-next { opacity: 0.32; }
+    .cl.row-far { opacity: 0.14; }
+
     .cl-over {
       position: absolute;
       left: 0;
@@ -584,52 +694,57 @@
       50% { opacity: 0.25; }
     }
 
-    /* Subtitle Strip under Active Line */
+    /* Compact Subtitle Strip under Active Line */
     .stage-sub-box {
+      flex-shrink: 0;
       border-top: 1px dashed #1e293b;
-      padding-top: 12px;
+      padding-top: 7px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
     .stage-sub-label {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
     .stage-sub-text {
-      font-size: 20px;
+      font-size: 15.5px;
       color: #cbd5e1;
-      line-height: 1.65;
+      line-height: 1.48;
+      max-height: 48px;
+      overflow-y: auto;
     }
     .stage-sub-box.active-sub { border-top-color: rgba(251, 191, 36, 0.35); }
     .stage-sub-box.done-orig .orig-dim {
-      font-size: 16px;
+      font-size: 13.5px;
       color: var(--green);
       opacity: 0.72;
     }
 
-    /* Visible TypeRacer Input Box */
+    /* Compact Pinned Input Bar (Always inside 100dvh, inline Next-Key Chip) */
     .input-card {
+      flex-shrink: 0;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
+      border-radius: 12px;
+      padding: 8px 10px;
     }
     .type-input-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     #typingInput {
       flex: 1;
+      min-width: 0;
       background: #05070b;
       border: 2px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 13px 16px;
-      font-size: 20px;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 18px;
       color: var(--text-primary);
       outline: none;
       transition: border-color 0.12s, box-shadow 0.12s;
@@ -646,27 +761,62 @@
       border-color: var(--red);
       box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.2);
     }
+    .next-key-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      color: var(--cyan);
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
     .input-helper {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-top: 9px;
-      font-size: 13px;
-      color: var(--text-secondary);
+      gap: 8px;
+      margin-top: 5px;
+      font-size: 11.5px;
+      color: var(--text-muted);
       flex-wrap: wrap;
     }
-    .next-key-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 2px 10px;
-      color: var(--cyan);
-      font-weight: 600;
+
+    /* Ultra-Compact Mode for Shorter Viewports (e.g. iPad On-Screen Virtual Keyboard) */
+    body.arena-mode.kb-open #viewArena {
+      gap: 5px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+    body.arena-mode.kb-open .race-card {
+      padding: 4px 8px;
+    }
+    body.arena-mode.kb-open .track-lanes,
+    body.arena-mode.kb-open .stage-prev,
+    body.arena-mode.kb-open .stage-next,
+    body.arena-mode.kb-open .input-helper {
+      display: none !important;
+    }
+    body.arena-mode.kb-open .stage-box {
+      padding: 8px 12px;
+      gap: 4px;
+    }
+    body.arena-mode.kb-open .stage-sub-text {
+      font-size: 14px;
+      max-height: 36px;
+    }
+    body.arena-mode.kb-open .input-card {
+      padding: 6px 8px;
+    }
+    body.arena-mode.kb-open #typingInput {
+      padding: 7px 10px;
+      font-size: 16px;
     }
 
     /* Results Screen */
@@ -950,7 +1100,7 @@
       }
       .stats-strip, .result-grid { grid-template-columns: repeat(2, 1fr); }
       .row-2, .row-3 { grid-template-columns: 1fr; }
-      :root { --typing-size: 24px; }
+      .mode-pill { display: none; }
     }
   </style>
 </head>
@@ -971,7 +1121,7 @@
         <div class="brand-logo">&gt;_</div>
         <div>
           <div class="brand-title">TYPEFLOW</div>
-          <div class="brand-sub">Karaoke Speed Typer • Persistent Storage</div>
+          <div class="brand-sub">Karaoke Speed Typer • v4.0</div>
         </div>
       </div>
       <div class="nav-actions">
@@ -1025,6 +1175,7 @@
           <button class="btn btn-sm" id="btnExitArena">← กลับ</button>
           <div class="arena-title" id="arenaDeckTitle">ชื่อชุด</div>
           <span class="mode-pill" id="arenaModeBadge">โหมด 1</span>
+          <span class="ver-pill">v4.0</span>
         </div>
         <div class="arena-controls">
           <button class="btn btn-sm" id="btnFontS" title="ตัวอักษรเล็ก">S</button>
@@ -1084,10 +1235,15 @@
 
         <div class="stage-phase-row">
           <div id="phaseBadge" class="phase-badge orig">● กำลังพิมพ์ต้นฉบับ</div>
-          <div id="readingHint" class="reading-hint"></div>
+          <div class="phase-right">
+            <div id="readingHint" class="reading-hint"></div>
+            <div id="visualLineCounter" class="visual-line-counter"></div>
+          </div>
         </div>
 
-        <div class="typing-line" id="activeTypingLine"></div>
+        <div class="typing-viewport" id="typingViewport">
+          <div class="typing-line" id="activeTypingLine"></div>
+        </div>
 
         <div class="stage-sub-box" id="stageSubBox">
           <div class="stage-sub-label" id="stageSubLabel">ซับแปลภาษา</div>
@@ -1097,7 +1253,7 @@
         <div class="stage-next" id="stageNext"></div>
       </div>
 
-      <!-- Visible TypeRacer Input Box -->
+      <!-- Compact Pinned TypeRacer Input Bar -->
       <div class="input-card">
         <div class="type-input-wrap">
           <input
@@ -1109,16 +1265,15 @@
             spellcheck="false"
             placeholder="เริ่มพิมพ์ที่นี่เพื่อเริ่มจับเวลา..."
           />
-          <button class="btn btn-cyan hidden" id="btnRecallHint">👁️ แอบดู (Tab)</button>
+          <span class="next-key-chip" id="nextKeyChip" title="ตัวอักษรถัดไป">-</span>
+          <button class="btn btn-sm btn-cyan hidden" id="btnRecallHint">👁️ แอบดู</button>
         </div>
         <div class="input-helper">
           <div>
-            ตัวถัดไป: <span class="next-key-chip" id="nextKeyChip">-</span>
-            <span id="imeNotice" style="margin-left:8px;color:var(--amber);display:none;">กำลังสะกด IME...</span>
+            <span id="imeNotice" style="color:var(--amber);display:none;">กำลังสะกด IME... • </span>
+            พิมพ์จบแล้วระบบไปต่ออัตโนมัติ
           </div>
-          <div style="font-size:12px;color:var(--text-muted);">
-            <kbd>Esc</kbd> เริ่มใหม่ • พิมพ์จบแล้วระบบไปต่ออัตโนมัติ
-          </div>
+          <div><kbd>Esc</kbd> เริ่มใหม่</div>
         </div>
       </div>
     </section>
@@ -2599,8 +2754,15 @@ ${JSON.stringify(chunk)}`;
     }
     function applyFontSize(sz) {
       settings.fontSize = sz;
-      const map = { S: '24px', M: '30px', L: '38px' };
-      document.documentElement.style.setProperty('--typing-size', map[sz] || '30px');
+      const map = { S: '20px', M: '25px', L: '32px' };
+      document.documentElement.style.setProperty('--typing-size', map[sz] || '25px');
+      ['S', 'M', 'L'].forEach(k => {
+        const btn = document.getElementById('btnFont' + k);
+        if (btn) btn.classList.toggle('active-size', k === sz);
+      });
+      if (game && !document.getElementById('viewArena').classList.contains('hidden')) {
+        requestAnimationFrame(() => updateKaraokeScrollAndDim(true));
+      }
     }
     function updateSoundButton() {
       document.getElementById('btnToggleSound').textContent = settings.sound ? '🔊' : '🔇';
@@ -2620,10 +2782,58 @@ ${JSON.stringify(chunk)}`;
       ['viewLobby', 'viewArena', 'viewResult'].forEach(id => {
         document.getElementById(id).classList.toggle('hidden', id !== viewId);
       });
-      if (viewId !== 'viewArena' && timerRAF) {
-        cancelAnimationFrame(timerRAF);
-        timerRAF = null;
+      const inArena = (viewId === 'viewArena');
+      document.documentElement.classList.toggle('arena-lock', inArena);
+      document.body.classList.toggle('arena-lock', inArena);
+      document.body.classList.toggle('arena-mode', inArena);
+      if (!inArena) {
+        document.body.classList.remove('kb-open');
+        const arena = document.getElementById('viewArena');
+        if (arena) {
+          arena.style.height = '';
+          arena.style.top = '';
+        }
+        if (timerRAF) {
+          cancelAnimationFrame(timerRAF);
+          timerRAF = null;
+        }
+      } else {
+        window.scrollTo(0, 0);
+        syncArenaViewport();
       }
+    }
+
+    // Explicitly fits #viewArena to the EXACT visible visualViewport (above iPad/mobile keyboard!)
+    // so the browser NEVER has any reason or space to scroll the top typing lines off-screen.
+    function syncArenaViewport() {
+      if (!document.body.classList.contains('arena-mode')) return;
+      const arena = document.getElementById('viewArena');
+      const vv = window.visualViewport;
+      const vh = vv ? Math.floor(vv.height) : window.innerHeight;
+      const vTop = vv ? Math.max(0, Math.floor(vv.offsetTop)) : 0;
+
+      if (arena) {
+        arena.style.height = vh + 'px';
+        arena.style.top = vTop + 'px';
+      }
+      const isKbOpen = vh < 480;
+      document.body.classList.toggle('kb-open', isKbOpen);
+      window.scrollTo(0, 0);
+      if (game) {
+        requestAnimationFrame(() => updateKaraokeScrollAndDim(false));
+      }
+    }
+
+    function focusInputSafely() {
+      const inp = document.getElementById('typingInput');
+      if (!inp || inp.disabled) return;
+      try {
+        inp.focus({ preventScroll: true });
+      } catch (_) {
+        inp.focus();
+      }
+      requestAnimationFrame(() => syncArenaViewport());
+      setTimeout(() => syncArenaViewport(), 80);
     }
 
     function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
@@ -2869,7 +3079,7 @@ ${JSON.stringify(chunk)}`;
       inp.value = '';
       inp.disabled = false;
       inp.classList.remove('state-ok', 'state-err');
-      setTimeout(() => inp.focus(), 40);
+      setTimeout(() => focusInputSafely(), 40);
     }
 
     function getElapsedMs() {
@@ -2955,6 +3165,97 @@ ${JSON.stringify(chunk)}`;
       return clusters.slice(from, to).join('').trim();
     }
 
+    function updateKaraokeScrollAndDim(instant = false) {
+      const viewport = document.getElementById('typingViewport');
+      const lineEl = document.getElementById('activeTypingLine');
+      const lineCounter = document.getElementById('visualLineCounter');
+      if (!viewport || !lineEl) return;
+
+      const clEls = Array.from(lineEl.querySelectorAll('.cl'));
+      if (!clEls.length) {
+        lineEl.style.transform = 'translateY(0px)';
+        viewport.classList.remove('has-more-below');
+        if (lineCounter) lineCounter.textContent = '';
+        return;
+      }
+
+      const lineRect = lineEl.getBoundingClientRect();
+      const computedLH = parseFloat(getComputedStyle(lineEl).lineHeight) || 44;
+      const rowTol = Math.max(10, computedLH * 0.42);
+
+      // Group clusters into visual lines using transform-invariant relative top
+      const rows = [];
+      for (const el of clEls) {
+        const r = el.getBoundingClientRect();
+        const relTop = r.top - lineRect.top;
+        const relBottom = r.bottom - lineRect.top;
+        let row = rows.find(rw => Math.abs(rw.top - relTop) <= rowTol);
+        if (!row) {
+          row = { top: relTop, bottom: relBottom, els: [] };
+          rows.push(row);
+        } else {
+          row.top = Math.min(row.top, relTop);
+          row.bottom = Math.max(row.bottom, relBottom);
+        }
+        row.els.push(el);
+      }
+      rows.sort((a, b) => a.top - b.top);
+
+      // Find which visual line currently holds the typing caret
+      let caretEl = lineEl.querySelector('.cl.active-caret, .cl.next-caret');
+      if (!caretEl) caretEl = clEls[clEls.length - 1];
+      let activeRowIdx = 0;
+      for (let rIdx = 0; rIdx < rows.length; rIdx++) {
+        if (rows[rIdx].els.includes(caretEl)) {
+          activeRowIdx = rIdx;
+          break;
+        }
+      }
+
+      // Apply Karaoke dimming: past lines muted green, active line 100% bright, lines below dim!
+      for (let rIdx = 0; rIdx < rows.length; rIdx++) {
+        let rowCls = 'row-active';
+        if (rIdx < activeRowIdx) rowCls = 'row-past';
+        else if (rIdx === activeRowIdx + 1) rowCls = 'row-next';
+        else if (rIdx >= activeRowIdx + 2) rowCls = 'row-far';
+        for (const el of rows[rIdx].els) {
+          el.classList.add(rowCls);
+        }
+      }
+
+      // Dynamically fit visible rows into the real available height of #typingViewport!
+      const rowPitch = rows.length > 1
+        ? Math.max(computedLH, (rows[rows.length - 1].top - rows[0].top) / (rows.length - 1))
+        : computedLH;
+      const availH = viewport.clientHeight || (rowPitch * 3);
+      const fitRows = Math.max(2, Math.min(3, Math.floor((availH + 4) / rowPitch)));
+
+      let topRowIdx = 0;
+      let shiftY = 0;
+      if (rows.length > fitRows) {
+        const anchorOffset = fitRows >= 3 ? 1 : 0;
+        topRowIdx = Math.min(Math.max(0, activeRowIdx - anchorOffset), rows.length - fitRows);
+        shiftY = Math.max(0, rows[topRowIdx].top - 2);
+      }
+
+      if (instant) {
+        const prevTrans = lineEl.style.transition;
+        lineEl.style.transition = 'none';
+        lineEl.style.transform = `translateY(-${shiftY.toFixed(1)}px)`;
+        void lineEl.offsetHeight;
+        lineEl.style.transition = prevTrans || '';
+      } else {
+        lineEl.style.transform = `translateY(-${shiftY.toFixed(1)}px)`;
+      }
+
+      const hasMoreBelow = (topRowIdx + fitRows) < rows.length;
+      viewport.classList.toggle('has-more-below', hasMoreBelow);
+
+      if (lineCounter) {
+        lineCounter.textContent = rows.length > 1 ? `บรรทัด ${activeRowIdx + 1} / ${rows.length}` : '';
+      }
+    }
+
     function renderCurrentStep(rawTypedValue) {
       if (!game || game.stepIdx >= game.steps.length) {
         return { allDone: false, hasAnyError: false, firstWrongIdx: -1 };
@@ -3007,7 +3308,6 @@ ${JSON.stringify(chunk)}`;
       const targetClusters = splitToClusters(step.target);
       const typedClusters = splitToClusters(typedValue);
 
-      let html = '';
       let hasAnyError = false;
       let firstWrongIdx = -1;
       let nextExpected = '';
@@ -3016,6 +3316,8 @@ ${JSON.stringify(chunk)}`;
       let caretIdx = typedClusters.length;
       let caretMode = 'next';
 
+      // Pre-evaluate every cluster first so we can group words cleanly without mid-word wrapping
+      const clTokens = [];
       for (let i = 0; i < targetClusters.length; i++) {
         const tCl = targetClusters[i];
         const isLastTyped = (i === typedClusters.length - 1);
@@ -3050,8 +3352,34 @@ ${JSON.stringify(chunk)}`;
           ? `<span class="cl-over${evalRes.clipTail ? ' clip-tail' : ''}">${escapeHtml(evalRes.overlay)}</span>`
           : '';
 
-        html += `<span class="${cls}"><span class="cl-base">${displayBase}</span>${overlayHtml}</span>`;
+        clTokens.push({
+          isSpace,
+          html: `<span class="${cls}"><span class="cl-base">${displayBase}</span>${overlayHtml}</span>`
+        });
       }
+
+      // Wrap short space-delimited words (<= 24 clusters) in .wd so English words never split mid-word,
+      // while long spaceless Thai/CJK text still wraps smoothly at cluster boundaries.
+      let html = '';
+      let wordBuf = [];
+      const flushWordBuf = () => {
+        if (!wordBuf.length) return;
+        if (wordBuf.length <= 24) {
+          html += `<span class="wd">${wordBuf.join('')}</span>`;
+        } else {
+          html += wordBuf.join('');
+        }
+        wordBuf = [];
+      };
+      for (const tk of clTokens) {
+        if (tk.isSpace) {
+          flushWordBuf();
+          html += tk.html + '<wbr>';
+        } else {
+          wordBuf.push(tk.html);
+        }
+      }
+      flushWordBuf();
 
       if (typedClusters.length > targetClusters.length) {
         hasAnyError = true;
@@ -3061,6 +3389,9 @@ ${JSON.stringify(chunk)}`;
       }
 
       lineEl.innerHTML = html;
+      const isStepFresh = (game._lastRenderedStepIdx !== game.stepIdx);
+      game._lastRenderedStepIdx = game.stepIdx;
+      updateKaraokeScrollAndDim(isStepFresh);
 
       const inp = document.getElementById('typingInput');
       inp.classList.toggle('state-err', hasAnyError);
@@ -3124,6 +3455,7 @@ ${JSON.stringify(chunk)}`;
         : 100;
       document.getElementById('statAcc').textContent = acc + '%';
 
+      if (window.scrollY !== 0) window.scrollTo(0, 0);
       if (allDone) {
         await advanceStep(false);
       }
@@ -3162,7 +3494,7 @@ ${JSON.stringify(chunk)}`;
       } else {
         playKeySound('line');
         renderCurrentStep('');
-        inp.focus();
+        focusInputSafely();
       }
     }
 
@@ -3783,7 +4115,7 @@ ${JSON.stringify(chunk)}`;
         inp.disabled = false;
         document.getElementById('btnPause').textContent = '⏸ พัก';
         startTimerLoop();
-        inp.focus();
+        focusInputSafely();
       }
     });
 
@@ -3799,12 +4131,12 @@ ${JSON.stringify(chunk)}`;
       if (!game || game.mode !== 'recall' || game.finishing) return;
       game.recallRevealed = !game.recallRevealed;
       renderCurrentStep(document.getElementById('typingInput').value);
-      document.getElementById('typingInput').focus();
+      focusInputSafely();
     });
 
     document.getElementById('stageBox').addEventListener('click', () => {
       const inp = document.getElementById('typingInput');
-      if (game && !game.paused && !game.finishing) inp.focus();
+      if (game && !game.paused && !game.finishing) focusInputSafely();
     });
 
     const typingInput = document.getElementById('typingInput');
@@ -3820,6 +4152,24 @@ ${JSON.stringify(chunk)}`;
       handleTypingInput();
     });
     typingInput.addEventListener('input', handleTypingInput);
+    typingInput.addEventListener('focus', () => {
+      if (document.body.classList.contains('arena-mode')) {
+        syncArenaViewport();
+        setTimeout(syncArenaViewport, 120);
+        setTimeout(syncArenaViewport, 300);
+      }
+    });
+
+    window.addEventListener('resize', syncArenaViewport);
+    window.addEventListener('scroll', () => {
+      if (document.body.classList.contains('arena-mode') && window.scrollY !== 0) {
+        window.scrollTo(0, 0);
+      }
+    });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncArenaViewport);
+      window.visualViewport.addEventListener('scroll', syncArenaViewport);
+    }
 
     document.addEventListener('keydown', (e) => {
       if (document.getElementById('viewArena').classList.contains('hidden')) return;
